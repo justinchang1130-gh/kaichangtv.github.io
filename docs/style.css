@@ -78,7 +78,7 @@ button{font-size:14px;line-height:26px;width:103px}
 #classes{width:90%}
 }
 main{overflow-x:clip}
-.photos{padding-bottom:48px}
+.photos{padding-bottom:8px}
 @media(max-width:768px){
   .photos{padding-bottom:46px}
   .headshots .photos{padding-bottom:54px}
