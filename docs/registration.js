@@ -170,7 +170,7 @@ function connectClasses(endpoint) {
       if(busy||sent||trap.value)return
       const answers={}, data=new FormData(form)
       for(const q of model.items){
-        answers[q.id]=data.getAll(q.id)
+        answers[q.id]=data.getAll(q.id).filter(value=>value.trim())
         if(q.required&&!answers[q.id].some(v=>v.trim())){
           status.textContent=translated(q.title)+' *'
           form.elements.namedItem(q.id)?.focus?.()
