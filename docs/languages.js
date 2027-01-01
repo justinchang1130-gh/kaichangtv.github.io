@@ -2,7 +2,6 @@
 const translations = [
   ['.tabs a:first-child','關於 Kai','포트폴리오'],
   ['.tabs a[href="#classes"]','課程','클래스'],
-  ['.next-class h2','近期課程','다음 수업'],
   ['.class-info article:first-child b','1/5（二）','1월 5일 (화)'],
   ['.class-info article:last-child b','1/9（六）','1월 9일 (토)'],
   ['.sold','已額滿','마감'],
