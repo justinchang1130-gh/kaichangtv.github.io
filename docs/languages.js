@@ -13,7 +13,7 @@ const translations = [
   ['header p','舞者｜編舞家｜動作設計','댄서 · 안무가 · 무브먼트 코치'],
   ['#about','關於 Kai','카이 소개'],
   ['.bio p:first-child','Kai Chang 是來自台灣的舞者、編舞家。2019 年，他前往洛杉磯，繼續發展舞蹈事業。','카이 창(Kai Chang)은 대만 출신 댄서이자 안무가입니다. 2019년 미국 로스앤젤레스로 건너가 댄서로 활동해 왔습니다.'],
-  ['.bio p:nth-child(2)','曾與 Bobby Newberry、JoJo Gomez、Haley Messick、Dolores Ninja、Eric Sanchez、Marie Poppins 等世界知名舞蹈老師合作。','힐댄스, 재즈 펑크, 보깅, 힙합, 왁킹 등 다양한 장르를 배웠으며 Bobby Newberry, JoJo Gomez, Haley Messick, Dolores Ninja, Eric Sanchez, Marie Poppins 등과 함께 작업했습니다.'],
+  ['.bio p:nth-child(2)','Kai 曾接受 Heels、Jazz Funk、Hip-Hop、Voguing 和 Waacking 等多種舞風的訓練。他曾與 Bobby Newberry、JoJo Gomez、Haley Messick、Dolores Ninja、Eric Sanchez、Marie Poppins 等世界知名舞蹈老師合作。','카이는 힐댄스(Heels), 재즈 펑크(Jazz Funk), 힙합(Hip-Hop), 보깅(Voguing), 왁킹(Waacking) 등 다양한 장르의 춤을 체계적으로 배웠습니다. Bobby Newberry, JoJo Gomez, Haley Messick, Dolores Ninja, Eric Sanchez, Marie Poppins 등과 함께 작업했습니다.'],
   ['.bio p:last-child','Kai 以他鮮明又多元的編舞風格著稱，曾在洛杉磯世界知名的 Millennium Dance Complex 舞蹈教室授課，並在洛杉磯與台北舉辦多場工作坊。除了舞蹈，他也從事模特兒與動作設計工作，曾參與洛杉磯時裝週（LAFW），也曾登上《Vogue Italia》，並與 Levi’s TW 合作。','개성 있는 안무로 주목받는 카이는 로스앤젤레스의 밀레니엄 댄스 콤플렉스에서 수업을 진행했고, 로스앤젤레스와 타이베이에서 여러 차례 워크숍을 열었습니다. 모델이자 무브먼트 코치로도 활동하며 로스앤젤레스 패션 위크(LAFW)에 참여하고 Vogue Italia, Levi’s와 협업했습니다.'],
   ['#videos','編舞作品','안무 영상'],
   ['#portfolio','個人形象照','프로필 사진'],
