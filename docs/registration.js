@@ -130,7 +130,9 @@ function connectClasses(endpoint) {
           input.name=field.id
           input.value=value
           const c=field.id===model.classId && model.classes.find(c=>c.value===value)
-          label.append(input,element('span',c?[c.name,date(c)+' · '+c.time,c.venue,fee(c)].join('\n'):value))
+          const details=element('span',value)
+          if(c)details.replaceChildren(element('strong',c.name,'course-name'),'\n'+[date(c)+' · '+c.time,c.venue,fee(c)].join('\n'))
+          label.append(input,details)
           group.append(label)
         }
         if(field.required){
@@ -142,6 +144,10 @@ function connectClasses(endpoint) {
         const input=element(field.type==='LIST'?'select':field.type==='PARAGRAPH_TEXT'?'textarea':'input')
         input.name=field.id
         input.required=field.required
+        if(field.type==='TEXT' && /^email$/i.test(field.title.trim())){
+          input.type='email'
+          input.autocomplete='email'
+        }
         input.maxLength=4000
         input.setAttribute('aria-label',translated(field.title))
         if(field.type==='LIST'){
