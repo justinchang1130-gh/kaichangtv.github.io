@@ -37,13 +37,13 @@ function connectClasses(endpoint) {
     const price=n=>'NT$'+Number(n).toLocaleString('en-US')
     return local(price(m[1])+' per class'+(m[2]?' · '+price(m[2])+' for two':''),'', '1회 '+price(m[1])+(m[2]?' · 2인 '+price(m[2]):''))
   }
-  function drawCards(){
+  function drawCards(data=model){
     cards.replaceChildren()
-    if(model.closed || !model.classes.length){
-      cards.append(element('p',model.closed?closedText():emptyText(),'notice'))
+    if(data.closed || !data.classes.length){
+      cards.append(element('p',data.closed?closedText():emptyText(),'notice'))
       return
     }
-    for(const c of model.classes.slice(0,2)){
+    for(const c of data.classes.slice(0,2)){
       const card=element('article'), when=element('div',null,'when')
       const time=element('time',date(c)+' · '+c.time)
       time.dateTime=new Date(c.start).toISOString()
@@ -59,32 +59,34 @@ function connectClasses(endpoint) {
       cards.append(card)
     }
   }
-  if(!endpoint){
-    let snapshot
-    function redraw(){
-      if(!snapshot)return
-      model={closed:snapshot.closed,classes:snapshot.classes.filter(c=>c.start>Date.now())}
-      drawCards()
-    }
-    async function refresh(){
-      if(!['#classes','#signup'].includes(location.hash)||document.hidden)return
-      try{
-        const result=await fetch('class-feed.json',{cache:'no-store'})
-        if(!result.ok)throw Error()
-        const data=await result.json()
-        if(Array.isArray(data.classes))snapshot=data
-      }catch{
-        if(!snapshot)cards.replaceChildren(element('p',local('Check the form for upcoming classes.','請至報名表查看近期課程。','신청서에서 일정을 확인해 주세요.'),'notice'))
-      }
-      redraw()
-    }
-    document.addEventListener('languagechange-kai',redraw)
-    document.addEventListener('visibilitychange',refresh)
-    window.addEventListener('hashchange',refresh)
-    setInterval(refresh,60000)
-    refresh()
-    return
+  // Paint the public schedule independently of Google's slower form request.
+  let snapshot, reading=false, readAt=0
+  function redraw(){
+    if(!model && snapshot)drawCards({closed:snapshot.closed,classes:snapshot.classes.filter(c=>c.start>Date.now())})
   }
+  async function refresh(){
+    if(model||reading||document.hidden)return
+    redraw()
+    if(Date.now()-readAt<900000)return
+    reading=true
+    try{
+      const result=await fetch('class-feed.json',{cache:'no-cache'})
+      if(!result.ok)throw Error()
+      const data=await result.json()
+      if(!Array.isArray(data.classes))throw Error()
+      snapshot=data
+      readAt=Date.now()
+      redraw()
+    }catch{
+      if(!model&&!snapshot)cards.replaceChildren(element('p',local('Check the form for upcoming classes.','請至報名表查看近期課程。','신청서에서 일정을 확인해 주세요.'),'notice'))
+    }finally{reading=false}
+  }
+  document.addEventListener('languagechange-kai',redraw)
+  document.addEventListener('visibilitychange',refresh)
+  window.addEventListener('hashchange',refresh)
+  setInterval(refresh,60000)
+  refresh()
+  if(!endpoint)return
   const labels={
     '你的名字':['Name','이름'], '聯絡方式':['Contact','연락처'], '報名課程':['Choose your classes','수업 선택'],
     '匯款資訊':['Payment reference','송금 정보'], '有其他想說的話嗎? 🤔':['Anything else?','추가로 전할 말씀'],
@@ -194,13 +196,14 @@ function connectClasses(endpoint) {
     if(!response.ok)throw Error()
     return response.json()
   }
-  let nativeFallback=false
+  let nativeFallback=false, syncedAt=0
   async function sync(){
-    if(!['#classes','#signup'].includes(location.hash)||busy||loading||nativeFallback)return
+    if(!['#classes','#signup'].includes(location.hash)||document.hidden||busy||loading||nativeFallback||Date.now()-syncedAt<60000)return
     loading=true
     try{
       const fresh=await request()
       if(!fresh.closed && (!fresh.version||!Array.isArray(fresh.classes)))throw Error()
+      syncedAt=Date.now()
       if(busy)return
       if(dirty||sent){
         if(!sent&&fresh.version!==model.version){
@@ -221,12 +224,13 @@ function connectClasses(endpoint) {
         panel.hidden=true
         iframe.hidden=false
         if(!iframe.src)iframe.src=iframe.dataset.src
-        cards.replaceChildren(element('p',local('Check the registration form for current availability.','請至報名表查看最新課程。','신청서에서 최신 일정을 확인해 주세요.'),'notice'))
+        if(!snapshot&&!model)cards.replaceChildren(element('p',local('Check the registration form for current availability.','請至報名表查看最新課程。','신청서에서 최신 일정을 확인해 주세요.'),'notice'))
       }
     }finally{loading=false}
   }
   window.addEventListener('hashchange',sync)
   window.addEventListener('pageshow',sync)
+  document.addEventListener('visibilitychange',sync)
   window.addEventListener('focus',sync)
   document.addEventListener('languagechange-kai',()=>{
     if(model&&!panel.hidden)render()
