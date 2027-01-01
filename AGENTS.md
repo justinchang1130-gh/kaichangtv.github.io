@@ -7,5 +7,5 @@
 
 Preserve the original kaichangtv.com design and wording. Keep the looping silent banner, centered Georgia type, two video embeds and original gallery order. Keep both tabs in index.html without reloading the form. classes.html redirects to #classes, which embeds the owner’s public Google Form. The form controls available dates. Test the iframe without submitting. The contact form prepares a draft only until a delivery provider is connected.
 Portfolio photos zoom in place over a blurred background. Do not restore links, a carousel or a modal viewer.
-Keep Portfolio and Class in bold Georgia. Update languages.js when editing English copy. Preserve the embedded form across language switches.
+Keep English Portfolio and Class in bold italic Georgia like Headshot. Update languages.js when editing English copy. Preserve the embedded form across language switches.
 Traditional Chinese uses Swei Spring TC subsets. After copy changes run python3 refresh-font.py with fontTools and the local swei-spring-main download. Commit the resulting WOFF files and preserve the license. Never publish the full download.
