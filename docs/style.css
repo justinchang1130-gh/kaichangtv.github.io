@@ -115,3 +115,9 @@ html:not([lang=en]) h1{letter-spacing:normal}
   .tabs{gap:4px}
   .languages button{min-width:28px;padding:0 4px}
 }
+
+/* Traditional Chinese subsets of Swei Spring (獅尾四季春). */
+@font-face{font-family:"Kai Portfolio TC";src:url("assets/fonts/kai-tc-Regular.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Kai Portfolio TC";src:url("assets/fonts/kai-tc-Bold.woff") format("woff");font-weight:700;font-display:swap}
+html[lang=zh-Hant]{--type:"Kai Portfolio TC",var(--zh)}
+html[lang=zh-Hant] .languages button[lang=zh-Hant]{font-family:var(--type)}
