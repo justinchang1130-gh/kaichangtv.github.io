@@ -85,9 +85,22 @@ button.photo:hover{opacity:1}
 @media(prefers-reduced-motion:reduce){button.photo{transition:none}}
 main:not(:has(.photo[aria-pressed=true])){overflow-x:clip}
 .tabs{display:flex;justify-content:center;gap:clamp(24px,4vw,56px);height:56px;background:#212121;border-bottom:1px solid #393939}
-.tabs a{display:grid;place-items:center;padding:0 6px;color:#bbb;border-bottom:2px solid transparent;font:italic 16px Georgia,serif}
+.tabs a{display:grid;place-items:center;padding:0 6px;color:#bbb;border-bottom:2px solid transparent;font:bold 18px/1.2 Georgia,serif}
 .tabs a[aria-current],.tabs a:hover{color:white;border-color:currentColor;opacity:1}
 .signup{width:min(100%,760px)}
 .signup iframe{display:block;aspect-ratio:auto;height:calc(100vh - 56px);height:calc(100dvh - 56px);margin:0;background:white}
 .tabs{position:sticky;top:0;z-index:9}
 #home,#classes{scroll-margin-top:56px}
+.languages{position:absolute;right:3vw;top:0;height:100%;display:flex;align-items:center;gap:16px}
+.languages button,.languages select{float:none;width:auto;color:#bbb;background:transparent;font:14px Georgia,serif;padding:10px 0;border:0;border-radius:0;cursor:pointer}
+.languages button[aria-pressed=true],.languages button:hover{color:white;opacity:1}
+.languages select{display:none;color-scheme:dark}
+html:not([lang=en]) .bio{line-height:1.65}
+html[lang=ko] .bio{word-break:keep-all}
+@media(max-width:740px){
+  .tabs{justify-content:flex-start;padding-left:3vw;gap:4vw}
+  .tabs a{font-size:16px}
+  .languages button{display:none}
+  .languages select{display:block;color:white}
+  html:not([lang=en]) .bio{width:84%}
+}

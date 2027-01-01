@@ -7,10 +7,21 @@
 <link rel="stylesheet" href="style.css">
 
 <script defer src="site.js"></script>
+<script defer src="languages.js"></script>
 
 <nav class="tabs" aria-label="Main">
   <a href="#home" aria-current="page">Portfolio</a>
-  <a href="#classes">Class Signup</a>
+  <a href="#classes">Class</a>
+  <div class="languages">
+    <button lang="en" aria-pressed="true">English</button>
+    <button lang="zh-Hant" aria-pressed="false">繁體中文</button>
+    <button lang="ko" aria-pressed="false">한국어</button>
+    <select aria-label="Language">
+      <option value="en" lang="en">English</option>
+      <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+      <option value="ko" lang="ko">한국어</option>
+    </select>
+  </div>
 </nav>
 <div id="portfolio-view">
 <header id="home">
@@ -31,17 +42,17 @@
   <section class="headshots"><button class="photo" aria-pressed="false"><img src="assets/1.jpg" alt="Kai Chang portrait 1"></button><div class="photos"><button class="photo" aria-pressed="false"><img src="assets/2.jpg" alt="Kai Chang portrait 2"></button><button class="photo" aria-pressed="false"><img src="assets/3.jpg" alt="Kai Chang portrait 3"></button><button class="photo" aria-pressed="false"><img src="assets/4.jpg" alt="Kai Chang portrait 4"></button><button class="photo" aria-pressed="false"><img src="assets/5.jpg" alt="Kai Chang portrait 5"></button><button class="photo" aria-pressed="false"><img src="assets/6.jpg" alt="Kai Chang portrait 6"></button></div></section>
   <section class="gallery">
     <div class="photos"><button class="photo" aria-pressed="false"><img src="assets/7.jpg" alt="Kai Chang performance 7"></button><button class="photo" aria-pressed="false"><img src="assets/8.jpg" alt="Kai Chang performance 8"></button><button class="photo" aria-pressed="false"><img src="assets/9.jpg" alt="Kai Chang performance 9"></button><button class="photo" aria-pressed="false"><img src="assets/10.jpg" alt="Kai Chang performance 10"></button><button class="photo" aria-pressed="false"><img src="assets/11.jpg" alt="Kai Chang performance 11"></button></div>
-    <div><h2>gallery</h2>concert, show, performance, visual</div>
+    <div><h2>gallery</h2><span>concert, show, performance, visual</span></div>
   </section>
   <section class="campaign">
-    <div><h2>Levis TW camaign</h2>movement coach</div>
+    <div><h2>Levis TW camaign</h2><span>movement coach</span></div>
     <div class="photos"><button class="photo" aria-pressed="false"><img src="assets/12.jpg" alt="Kai Chang on the Levi’s set 12"></button><button class="photo" aria-pressed="false"><img src="assets/13.jpg" alt="Kai Chang on the Levi’s set 13"></button><button class="photo" aria-pressed="false"><img src="assets/14.jpg" alt="Kai Chang on the Levi’s set 14"></button><button class="photo" aria-pressed="false"><img src="assets/15.jpg" alt="Kai Chang on the Levi’s set 15"></button></div>
   </section>
   <h2 id="contact">contact me</h2>
   <form>
-    <label>Name *<input required placeholder="Your Name..."></label>
-    <label>Email Address *<input required type="email" placeholder="Your Email Address..."></label>
-    <label>Message *<textarea required placeholder="Your Message..."></textarea></label>
+    <label><span>Name *</span><input required placeholder="Your Name..."></label>
+    <label><span>Email Address *</span><input required type="email" placeholder="Your Email Address..."></label>
+    <label><span>Message *</span><textarea required placeholder="Your Message..."></textarea></label>
     <button>submit</button>
   </form>
   <aside>
