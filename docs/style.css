@@ -1,69 +1,86 @@
-@font-face{font-family:Anton;src:url(assets/anton.ttf)}
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:#faf8f3;font:16px Arial,sans-serif}
-a,button{color:inherit;text-decoration:none;cursor:pointer}
-button{background:none;border:none;padding:0;font:inherit}
-a:hover,button:hover,#filters [aria-pressed=true]{color:#ffb591}
-header,footer,.controls{display:flex;align-items:center;justify-content:space-between}
-header,.controls{position:absolute;left:5%;width:90%;z-index:2}
-header{height:100px}
-.logo,h1,h2{font-family:Anton,sans-serif;font-weight:400;margin:0;text-transform:uppercase}
-.logo{font-size:28px;letter-spacing:-1px}
-nav{display:flex;gap:3vw;font-size:15px}
-#menu{display:none}
-.pill,.controls button,dialog button{display:inline-flex;align-items:center;justify-content:center;border:1px solid #fffc;border-radius:50px;padding:12px 23px;font-size:15px}
-#home{height:100svh;min-height:660px;position:relative;isolation:isolate;overflow:hidden;background:#343338;display:flex;align-items:center}
-.hero{position:absolute;height:100%;width:100%;object-fit:cover;object-position:35% center;z-index:-2}
-.hero.portrait{right:0;width:64%;object-position:center 25%;mask-image:linear-gradient(90deg,transparent,#000 32%)}
-#home:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#09090c99,transparent 65%),linear-gradient(#0005,transparent 22%,transparent 65%,#000a);z-index:-1}
-.intro{margin:36px 0 0 6%}
-h1{font-size:min(16vw,21vh);line-height:.99;letter-spacing:-.035em}
-.intro p,.controls,h3{font-size:13px;text-transform:uppercase;letter-spacing:1.6px}
-.intro p{margin:28px 0}
-i{font-style:normal;margin:0 6px;color:#ffb591}
-.play{background:#faf8f3;color:#111;gap:12px;padding:16px 24px;font-weight:bold;border:none}
-.play:hover{background:#ffb591;color:#111}
-span{font-size:12px}
-.controls{bottom:4%;font-size:11px}
-.controls button,dialog button{width:46px;height:46px;padding:0;font-size:23px}
-.controls button:first-of-type{margin-left:20px}
-section:not(#home),footer{padding:7vw 6%;border-bottom:1px solid #333}
-h2{font-size:clamp(46px,7vw,116px);line-height:1.07;margin-bottom:32px}
-section:not(#home) p{color:#ccc;font-size:clamp(17px,1.45vw,24px);line-height:1.6;max-width:650px}
-.split,.videos,#gallery{display:grid;grid-template-columns:1fr 1fr;gap:2vw;align-items:center}
-.split{gap:8vw}
-img{width:100%;display:block}
-.split img{max-height:76vh;object-fit:cover;object-position:50% 30%}
-#filters{display:flex;gap:4vw;margin-bottom:30px;font-size:clamp(14px,1.3vw,20px)}
-#gallery{grid-template-columns:repeat(3,1fr);gap:12px}
-#gallery img,.videos img{aspect-ratio:4/5;object-fit:cover;transition:opacity .3s}
-#gallery img:hover,.videos img:hover{opacity:.7}
-.videos img{aspect-ratio:16/9;margin-bottom:20px}
-dialog{padding:0;border:none;background:#111;color:white}
-dialog::backdrop{background:#000d}
-dialog img{max-height:90vh;object-fit:contain}
-dialog button{position:absolute;right:10px;top:10px;background:#0008}
-#schedule a{text-decoration:underline}
-footer{padding-block:32px}
-@media(max-width:760px){
-header{height:74px}
-.logo{font-size:22px}
-#menu{display:block;margin-left:auto;margin-right:18px}
-header .pill{padding:9px 14px}
-nav{display:none;position:absolute;top:68px;width:100%;padding:24px;background:#161616;gap:22px;flex-direction:column}
-nav.open{display:flex}
-#home{align-items:end;min-height:650px}
-.hero{object-position:51% center;height:84%;top:0}
-.hero.portrait{width:100%;mask-image:none}
-#home:before{background:linear-gradient(#0005,transparent 25%,#10101044 45%,#101010 84%)}
-.intro{margin:0 0 100px 5%}
-h1{font-size:min(24vw,14svh)}
-.intro p{font-size:10px;letter-spacing:1px;margin:18px 0}
-i{margin:0 2px}
-.controls{font-size:9px;bottom:20px}
-.controls button{width:36px;height:36px}
-.controls button:first-of-type{margin-left:6px}
-.split,.videos{grid-template-columns:1fr;gap:30px}
-#gallery{grid-template-columns:1fr 1fr;gap:6px}
-section:not(#home){padding:60px 5%}
+body,h1,h2,p{margin:0}
+body{background:#212121;color:#aaa;text-align:center;font:16px/20px Georgia,serif}
+a{color:inherit;text-decoration:none}
+header{position:relative;isolation:isolate;color:white;height:max(790px,80vh);display:flex;flex-direction:column;justify-content:center;padding-bottom:30px}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+h1{font:bold 70px/70px Georgia,serif}
+header p{font:bold 20px/30px Georgia,serif;margin-top:20px}
+main{width:80%;margin:auto}
+h2{font:italic bold 25px/30px Georgia,serif;color:#999;padding:40px 0 60px}
+#about{color:#ccc;font-size:30px;padding:79px 0 61px}
+img{display:block;width:100%}
+.bio{width:63%;max-width:800px;margin:40px auto 0;padding-bottom:40px;font-size:20px;line-height:24px}
+.bio p{padding-bottom:10px}
+.videos,.headshots,.gallery,.campaign,.photos{display:grid;gap:8px;align-items:start;padding-bottom:40px}
+.videos{grid-template-columns:1fr 1fr}
+iframe{border:0;width:100%;aspect-ratio:16/8.8}
+.headshots{grid-template-columns:43.2% 1fr}
+.headshots .photos{margin:0 3.5%}
+.gallery{grid-template-columns:60.6% 1fr}
+.campaign{grid-template-columns:47.7% 1fr}
+.gallery h2,.campaign h2{padding:86px 0 20px}
+.campaign h2{padding-top:83px}
+.photos{grid-template-columns:repeat(6,1fr);padding:0}
+.photos a{grid-column:span 2}
+.photos a:nth-child(n+4),.campaign a{grid-column:span 3}
+.photos img{aspect-ratio:2/3;object-fit:cover}
+.gallery .photos{grid-template-columns:repeat(100,1fr);column-gap:0;margin:0 -4px}
+.gallery a{padding:0 4px;grid-column:span 41}
+.gallery a:nth-child(2){grid-column:span 28}
+.gallery a:nth-child(3),.gallery a:nth-child(4){grid-column:span 31}
+.gallery a:last-child{grid-column:span 69}
+.gallery img{height:calc(19.8vw - 5px);aspect-ratio:auto}
+.gallery a:nth-child(n+4) img{height:calc(22.6vw - 7px)}
+.campaign img{aspect-ratio:1.5}
+form{margin:40px auto;width:min(500px,90%);text-align:left;font:14px/14px Georgia,serif;display:flow-root}
+input,textarea{display:block;width:100%;padding:1px 10px;font:italic 14px Georgia,serif;background:#212121;border:1px solid #474747;color:white;margin:10px 0 30px;height:42px}
+textarea{height:132px;padding-top:10px}
+button{cursor:pointer;border:0;color:#212121;background:#999;border-radius:30px;font:italic bold 16px/30px Georgia,serif;width:109px;float:right}
+aside{padding:20px 0}
+aside a{display:inline-block;background:#ccc;border-radius:50%;width:35px;padding:7px 5px;height:35px;margin:0 4px}
+footer{padding:85px 0 30px;font-size:14px}
+a:hover,button:hover{opacity:.75}
+dialog{background:#212121;color:white;border:none;width:min(90%,450px)}
+dialog::backdrop{background:#000e}
+dialog button{background:transparent;color:white;width:40px;font:32px Georgia}
+#viewer{padding:0;width:100%;max-width:none;background:none}
+#viewer img{object-fit:contain;height:90vh}
+#viewer button{position:absolute;right:1%;text-shadow:0 1px 4px black}
+#viewer button:not(:first-child){top:45%}
+#viewer button:nth-child(2){left:1%}
+#classes{max-width:650px;margin:auto;padding:40px 0}
+#classes p,#classes img{margin:24px 0}
+#classes a{text-decoration:underline}
+@media(max-width:768px){
+body{font-size:14px}
+header{height:80vh;padding:0 5% 15px}
+h1{font-size:26px;line-height:26px}
+header p{font-size:14px;line-height:20px;margin-top:13px}
+main{width:100%}
+h2,#about{font-size:16px;line-height:19px;padding:26px 0 31px}
+#about{padding-top:72px}
+.bio{width:53%;font-size:14px;line-height:20px;margin-top:18px;padding-bottom:18px}
+.bio p{padding-bottom:7px}
+.videos,.headshots,.gallery,.campaign{display:block;padding:0}
+iframe{display:block;aspect-ratio:16/9;margin-bottom:18px}
+.videos{display:flow-root}
+.headshots>a{display:block;margin-bottom:18px}
+.photos{padding-bottom:40px}
+.gallery img{height:calc(41vw - 6px)}
+.gallery a:nth-child(n+4) img{height:calc(47vw - 7px)}
+.gallery h2,.campaign h2{padding:79px 0 13px}
+.gallery>div:last-child,.campaign>div:first-child{padding-bottom:25px}
+form{margin:18px auto;font-size:11px}
+input,textarea{margin:7px 0 16px;font-size:11px}
+input{height:35px}
+button{font-size:14px;line-height:26px;width:103px}
+#classes{width:90%}
+}
+main{overflow-x:clip}
+.photos{padding-bottom:48px}
+@media(max-width:768px){
+  .photos{padding-bottom:46px}
+  .headshots .photos{padding-bottom:54px}
+  .gallery .photos{padding-bottom:40px}
 }

@@ -4,3 +4,5 @@
 - Preview docs/index.html at desktop and phone sizes. Test navigation, gallery, video destinations and class availability. Keep preview screenshots outside docs.
 - On a publish request, review the diff, commit relevant files, push main to origin and verify GitHub Pages at https://justinchang1130-gh.github.io/kaichangtv.github.io/ (main /docs). Handle Git yourself. Give graphical guidance for any required sign-in.
 - Leave kaichangtv.com, DNS and CNAME unchanged until explicit migration approval.
+
+Preserve the original kaichangtv.com design and wording. Keep the looping silent banner, centered Georgia type, two video embeds and original gallery order. Classes are separate at classes.html with schedule.js. The contact form prepares a draft only until a delivery provider is connected.
