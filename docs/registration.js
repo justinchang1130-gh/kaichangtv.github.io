@@ -109,7 +109,10 @@ function connectClasses(endpoint) {
     }
     const form=element('form')
     form.method='post'
-    form.append(element('h2',model.title),element('p',model.description))
+    const intro=element('p',model.description)
+    const start=model.description.search(/^(?:📌[ \t]*)?提醒事項/m)
+    if(start>=0)intro.replaceChildren(model.description.slice(0,start),element('span',model.description.slice(start),'reminder'))
+    form.append(element('h2',model.title),intro)
     const trap=element('input')
     trap.name='website'
     trap.hidden=true

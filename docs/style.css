@@ -195,3 +195,5 @@ html[lang=en] .register,html[lang=en] .back{font-style:italic}
 .registration [role=status]{text-align:center;color:#ffdda9}
 .class-info time:only-child{display:block}
 .registration label .course-name{font-size:clamp(20px,2.4vw,24px);line-height:1.35;font-weight:700;overflow-wrap:anywhere}
+html:not([lang=en]) .registration h2{font-family:Georgia,serif;font-style:italic;letter-spacing:normal}
+.registration .reminder{font-size:14px;line-height:1.65;display:inline-block;max-width:100%}
