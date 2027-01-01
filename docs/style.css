@@ -89,3 +89,5 @@ main:not(:has(.photo[aria-pressed=true])){overflow-x:clip}
 .tabs a[aria-current],.tabs a:hover{color:white;border-color:currentColor;opacity:1}
 .signup{width:min(100%,760px)}
 .signup iframe{display:block;aspect-ratio:auto;height:calc(100vh - 56px);height:calc(100dvh - 56px);margin:0;background:white}
+.tabs{position:sticky;top:0;z-index:9}
+#home,#classes{scroll-margin-top:56px}

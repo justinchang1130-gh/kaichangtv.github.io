@@ -45,3 +45,27 @@ window.addEventListener('keydown', e => {
 })
 window.addEventListener('resize', resetPhoto)
 window.addEventListener('scroll', resetPhoto, {passive:true})
+
+// Leave the iframe mounted between visits to preserve unfinished responses.
+const portfolioView = document.querySelector('#portfolio-view')
+const signupView = document.querySelector('#classes')
+const formFrame = signupView.querySelector('iframe')
+const banner = portfolioView.querySelector('video')
+function switchView() {
+  const signup = location.hash === '#classes'
+  portfolioView.hidden = signup
+  signupView.hidden = !signup
+  document.querySelectorAll('.tabs a').forEach(link => {
+    if (link.hash === (signup ? '#classes' : '#home')) link.setAttribute('aria-current','page')
+    else link.removeAttribute('aria-current')
+  })
+  if (signup) {
+    if (!formFrame.src) formFrame.src = formFrame.dataset.src
+    banner.pause()
+  } else {
+    banner.play().catch(() => {})
+  }
+  if (signup || location.hash === '#home') window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',switchView)
+switchView()

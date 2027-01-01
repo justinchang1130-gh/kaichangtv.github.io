@@ -5,5 +5,5 @@
 - On a publish request, review the diff, commit relevant files, push main to origin and verify GitHub Pages at https://justinchang1130-gh.github.io/kaichangtv.github.io/ (main /docs). Handle Git yourself. Give graphical guidance for any required sign-in.
 - Leave kaichangtv.com, DNS and CNAME unchanged until explicit migration approval.
 
-Preserve the original kaichangtv.com design and wording. Keep the looping silent banner, centered Georgia type, two video embeds and original gallery order. Keep Portfolio and Class Signup tabs on both pages. classes.html embeds the owner’s public Google Form. The form controls available dates. Test the iframe without submitting. The contact form prepares a draft only until a delivery provider is connected.
+Preserve the original kaichangtv.com design and wording. Keep the looping silent banner, centered Georgia type, two video embeds and original gallery order. Keep both tabs in index.html without reloading the form. classes.html redirects to #classes, which embeds the owner’s public Google Form. The form controls available dates. Test the iframe without submitting. The contact form prepares a draft only until a delivery provider is connected.
 Portfolio photos zoom in place over a blurred background. Do not restore links, a carousel or a modal viewer.
