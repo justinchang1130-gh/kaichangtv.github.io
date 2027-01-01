@@ -44,9 +44,6 @@ a:hover,button:hover{opacity:.75}
 dialog{background:#212121;color:white;border:none;width:min(90%,450px)}
 dialog::backdrop{background:#000e}
 dialog button{background:transparent;color:white;width:40px;font:32px Georgia}
-#classes{max-width:650px;margin:auto;padding:40px 0}
-#classes p,#classes img{margin:24px 0}
-#classes a{text-decoration:underline}
 @media(max-width:768px){
 body{font-size:14px}
 header{height:80vh;padding:0 5% 15px}
@@ -70,7 +67,6 @@ form{margin:18px auto;font-size:11px}
 input,textarea{margin:7px 0 16px;font-size:11px}
 input{height:35px}
 button{font-size:14px;line-height:26px;width:103px}
-#classes{width:90%}
 }
 body{overflow-x:clip}
 .photos{padding-bottom:8px}
@@ -88,3 +84,8 @@ button.photo:hover{opacity:1}
 .photo[aria-pressed=true]{z-index:11;cursor:zoom-out;transform:translate(var(--dx),var(--dy)) scale(var(--zoom))}
 @media(prefers-reduced-motion:reduce){button.photo{transition:none}}
 main:not(:has(.photo[aria-pressed=true])){overflow-x:clip}
+.tabs{display:flex;justify-content:center;gap:clamp(24px,4vw,56px);height:56px;background:#212121;border-bottom:1px solid #393939}
+.tabs a{display:grid;place-items:center;padding:0 6px;color:#bbb;border-bottom:2px solid transparent;font:italic 16px Georgia,serif}
+.tabs a[aria-current],.tabs a:hover{color:white;border-color:currentColor;opacity:1}
+.signup{width:min(100%,760px)}
+.signup iframe{display:block;aspect-ratio:auto;height:calc(100vh - 56px);height:calc(100dvh - 56px);margin:0;background:white}
