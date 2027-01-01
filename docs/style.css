@@ -121,3 +121,16 @@ html:not([lang=en]) h1{letter-spacing:normal}
 @font-face{font-family:"Kai Portfolio TC";src:url("assets/fonts/kai-tc-Bold.woff") format("woff");font-weight:700;font-display:swap}
 html[lang=zh-Hant]{--type:"Kai Portfolio TC",var(--zh)}
 html[lang=zh-Hant] .languages button[lang=zh-Hant]{font-family:var(--type)}
+
+#classes{width:100%}
+.class-banner{height:max(158px,16vh);padding:0 3%}
+.class-banner video{filter:brightness(.58)}
+.class-banner h1{font-size:clamp(23px,4.6vw,48px);line-height:1.12}
+.next-class{width:min(88%,580px);margin:clamp(44px,8vh,96px) auto}
+.next-class h2{padding:0 0 20px;color:#ddd}
+.class-info{font-size:17px;line-height:1.75;white-space:pre-line}
+.register{display:inline-block;margin-top:32px;padding:13px 42px;border-radius:32px;background:#eee;color:#212121;font-weight:bold}
+html[lang=en] .register,html[lang=en] .back{font-style:italic}
+.back{display:flex;align-items:center;height:48px;padding-left:18px;color:#eee}
+.signup iframe{height:calc(100vh - 104px);height:calc(100dvh - 104px)}
+@media(max-width:768px){.class-banner{height:16vh}}
