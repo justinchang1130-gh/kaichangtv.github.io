@@ -1,5 +1,5 @@
-// Fill only after the owner has deployed google/Registration.gs and verified receipt.
-const registrationEndpoint = ''
+// Public Apps Script web app for the original Google Form.
+const registrationEndpoint = 'https://script.google.com/macros/s/AKfycbwq4oOEZR7gKUP40oXGgZ1PQQlvWJTvKz4SV7NulCiVcd_5DpzL6PWiRYSBzjz_0LquDg/exec'
 connectClasses(registrationEndpoint)
 
 function connectClasses(endpoint) {
