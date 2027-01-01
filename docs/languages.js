@@ -4,6 +4,7 @@ const translations = [
   ['.tabs a[href="#classes"]','課程','클래스'],
   ['.class-info article:first-child b','1/5（二）','1월 5일 (화)'],
   ['.class-info article:last-child b','1/9（六）','1월 9일 (토)'],
+  ['.class-caption','近期課程','다음 수업'],
   ['.sold','已額滿','마감'],
   ['.class-info article:first-child .price','NT$500／堂','1회 NT$500'],
   ['.class-info article:last-child .price','NT$600／堂，雙人團報 NT$1,000／兩人','1회 NT$600 · 2인 동반 신청 시 총 NT$1,000'],
