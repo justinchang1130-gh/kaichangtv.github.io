@@ -6,3 +6,4 @@
 - Leave kaichangtv.com, DNS and CNAME unchanged until explicit migration approval.
 
 Preserve the original kaichangtv.com design and wording. Keep the looping silent banner, centered Georgia type, two video embeds and original gallery order. Classes are separate at classes.html with schedule.js. The contact form prepares a draft only until a delivery provider is connected.
+Portfolio photos zoom in place over a blurred background. Do not restore links, a carousel or a modal viewer.

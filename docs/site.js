@@ -1,23 +1,3 @@
-const viewer = document.querySelector('#viewer')
-const links = [...document.querySelectorAll('main a[href$=".jpg"]')]
-let index = 0
-function show(n) {
-  index = (n + links.length) % links.length
-  const img = viewer.querySelector('img')
-  img.src = links[index].href
-  img.alt = links[index].firstElementChild.alt
-}
-links.forEach((link,n) => link.onclick = e => {
-  e.preventDefault()
-  show(n)
-  viewer.showModal()
-})
-viewer.querySelector('[aria-label=Next]').onclick = () => show(index+1)
-viewer.querySelector('[aria-label=Previous]').onclick = () => show(index-1)
-viewer.onkeydown = e => {
-  if(e.key==='ArrowRight') show(index+1)
-  if(e.key==='ArrowLeft') show(index-1)
-}
 document.querySelectorAll('dialog').forEach(d => {
   d.querySelector('button').onclick = () => d.close()
   d.onclick = e => { if(e.target===d) d.close() }
@@ -31,3 +11,37 @@ document.querySelector('form').onsubmit = e => {
   draft.showModal()
   field.select()
 }
+
+const backdrop = document.querySelector('#blur')
+let activePhoto
+function resetPhoto() {
+  if (!activePhoto) return
+  activePhoto.setAttribute('aria-pressed', 'false')
+  activePhoto = null
+  backdrop.hidden = true
+}
+function offset(center, size, limit) {
+  if (size >= limit) return 0
+  const margin = size / 2 + 6
+  return Math.max(margin - center, Math.min(0, limit - margin - center))
+}
+document.querySelectorAll('.photo').forEach(photo => {
+  photo.onclick = () => {
+    if (activePhoto === photo) return resetPhoto()
+    resetPhoto()
+    const r = photo.getBoundingClientRect()
+    const scale = Math.max(1.12, Math.min(1.85, (innerWidth-12)/r.width, (innerHeight-12)/r.height))
+    photo.style.setProperty('--zoom', scale)
+    photo.style.setProperty('--dx', offset(r.x+r.width/2, r.width*scale, innerWidth)+'px')
+    photo.style.setProperty('--dy', offset(r.y+r.height/2, r.height*scale, innerHeight)+'px')
+    activePhoto = photo
+    backdrop.hidden = false
+    photo.setAttribute('aria-pressed', 'true')
+  }
+})
+backdrop.onclick = resetPhoto
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape' || e.key === 'Tab') resetPhoto()
+})
+window.addEventListener('resize', resetPhoto)
+window.addEventListener('scroll', resetPhoto, {passive:true})

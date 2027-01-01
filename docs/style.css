@@ -22,16 +22,16 @@ iframe{border:0;width:100%;aspect-ratio:16/8.8}
 .gallery h2,.campaign h2{padding:86px 0 20px}
 .campaign h2{padding-top:83px}
 .photos{grid-template-columns:repeat(6,1fr);padding:0}
-.photos a{grid-column:span 2}
-.photos a:nth-child(n+4),.campaign a{grid-column:span 3}
+.photos .photo{grid-column:span 2}
+.photos .photo:nth-child(n+4),.campaign .photo{grid-column:span 3}
 .photos img{aspect-ratio:2/3;object-fit:cover}
 .gallery .photos{grid-template-columns:repeat(100,1fr);column-gap:0;margin:0 -4px}
-.gallery a{padding:0 4px;grid-column:span 41}
-.gallery a:nth-child(2){grid-column:span 28}
-.gallery a:nth-child(3),.gallery a:nth-child(4){grid-column:span 31}
-.gallery a:last-child{grid-column:span 69}
+.gallery .photo{padding:0 4px;grid-column:span 41}
+.gallery .photo:nth-child(2){grid-column:span 28}
+.gallery .photo:nth-child(3),.gallery .photo:nth-child(4){grid-column:span 31}
+.gallery .photo:last-child{grid-column:span 69}
 .gallery img{height:calc(19.8vw - 5px);aspect-ratio:auto}
-.gallery a:nth-child(n+4) img{height:calc(22.6vw - 7px)}
+.gallery .photo:nth-child(n+4) img{height:calc(22.6vw - 7px)}
 .campaign img{aspect-ratio:1.5}
 form{margin:40px auto;width:min(500px,90%);text-align:left;font:14px/14px Georgia,serif;display:flow-root}
 input,textarea{display:block;width:100%;padding:1px 10px;font:italic 14px Georgia,serif;background:#212121;border:1px solid #474747;color:white;margin:10px 0 30px;height:42px}
@@ -44,11 +44,6 @@ a:hover,button:hover{opacity:.75}
 dialog{background:#212121;color:white;border:none;width:min(90%,450px)}
 dialog::backdrop{background:#000e}
 dialog button{background:transparent;color:white;width:40px;font:32px Georgia}
-#viewer{padding:0;width:100%;max-width:none;background:none}
-#viewer img{object-fit:contain;height:90vh}
-#viewer button{position:absolute;right:1%;text-shadow:0 1px 4px black}
-#viewer button:not(:first-child){top:45%}
-#viewer button:nth-child(2){left:1%}
 #classes{max-width:650px;margin:auto;padding:40px 0}
 #classes p,#classes img{margin:24px 0}
 #classes a{text-decoration:underline}
@@ -65,10 +60,10 @@ h2,#about{font-size:16px;line-height:19px;padding:26px 0 31px}
 .videos,.headshots,.gallery,.campaign{display:block;padding:0}
 iframe{display:block;aspect-ratio:16/9;margin-bottom:18px}
 .videos{display:flow-root}
-.headshots>a{display:block;margin-bottom:18px}
+.headshots>.photo{display:block;margin-bottom:18px}
 .photos{padding-bottom:40px}
 .gallery img{height:calc(41vw - 6px)}
-.gallery a:nth-child(n+4) img{height:calc(47vw - 7px)}
+.gallery .photo:nth-child(n+4) img{height:calc(47vw - 7px)}
 .gallery h2,.campaign h2{padding:79px 0 13px}
 .gallery>div:last-child,.campaign>div:first-child{padding-bottom:25px}
 form{margin:18px auto;font-size:11px}
@@ -77,10 +72,19 @@ input{height:35px}
 button{font-size:14px;line-height:26px;width:103px}
 #classes{width:90%}
 }
-main{overflow-x:clip}
+body{overflow-x:clip}
 .photos{padding-bottom:8px}
 @media(max-width:768px){
   .photos{padding-bottom:46px}
   .headshots .photos{padding-bottom:54px}
   .gallery .photos{padding-bottom:40px}
 }
+
+/* Enlarge the original photo without moving its grid cell. */
+button.photo{display:block;float:none;width:100%;background:none;border:0;border-radius:0;padding:0;position:relative;cursor:zoom-in;transition:transform .24s ease;touch-action:manipulation}
+button.photo:hover{opacity:1}
+.gallery button.photo{padding:0 4px}
+#blur{position:fixed;inset:0;z-index:10;background:#0005;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:zoom-out}
+.photo[aria-pressed=true]{z-index:11;cursor:zoom-out;transform:translate(var(--dx),var(--dy)) scale(var(--zoom))}
+@media(prefers-reduced-motion:reduce){button.photo{transition:none}}
+main:not(:has(.photo[aria-pressed=true])){overflow-x:clip}
