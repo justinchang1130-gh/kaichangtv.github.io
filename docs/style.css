@@ -91,16 +91,27 @@ main:not(:has(.photo[aria-pressed=true])){overflow-x:clip}
 .signup iframe{display:block;aspect-ratio:auto;height:calc(100vh - 56px);height:calc(100dvh - 56px);margin:0;background:white}
 .tabs{position:sticky;top:0;z-index:9}
 #home,#classes{scroll-margin-top:56px}
-.languages{position:absolute;right:3vw;top:0;height:100%;display:flex;align-items:center;gap:16px}
-.languages button,.languages select{float:none;width:auto;color:#bbb;background:transparent;font:14px Georgia,serif;padding:10px 0;border:0;border-radius:0;cursor:pointer}
-.languages button[aria-pressed=true],.languages button:hover{color:white;opacity:1}
-.languages select{display:none;color-scheme:dark}
-html:not([lang=en]) .bio{line-height:1.65}
-html[lang=ko] .bio{word-break:keep-all}
+
+:root{--zh:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;--ko:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+html[lang=zh-Hant]{--type:var(--zh);--spacing:.045em}
+html[lang=ko]{--type:var(--ko);--spacing:-.018em;word-break:keep-all}
+html:not([lang=en]) :is(body,.tabs a,header p,h2,form,input,textarea,form button){
+  font-family:var(--type);font-style:normal;letter-spacing:var(--spacing)
+}
+html:not([lang=en]) .bio{line-height:1.85;font-size:clamp(15px,1.3vw,18px);text-wrap:pretty}
+html:not([lang=en]) .bio p{padding-bottom:1em}
+html:not([lang=en]) h2{line-height:1.45}
+html:not([lang=en]) h1{letter-spacing:normal}
+.languages{position:absolute;right:3vw;top:0;height:100%;display:flex;align-items:center;color:#666;font:10px Arial,sans-serif;letter-spacing:normal}
+.languages button{float:none;width:auto;min-width:32px;height:44px;padding:0 7px;color:#999;background:transparent;font:11px/1 Arial,sans-serif;letter-spacing:.04em}
+.languages button[lang=zh-Hant]{font-family:var(--zh);letter-spacing:.06em}
+.languages button[aria-pressed=true],.languages button:hover{color:#eee;opacity:1}
 @media(max-width:740px){
-  .tabs{justify-content:flex-start;padding-left:3vw;gap:4vw}
+  .tabs{justify-content:flex-start;padding-left:3vw;gap:3vw}
   .tabs a{font-size:16px}
-  .languages button{display:none}
-  .languages select{display:block;color:white}
   html:not([lang=en]) .bio{width:84%}
+}
+@media(max-width:360px){
+  .tabs{gap:4px}
+  .languages button{min-width:28px;padding:0 4px}
 }

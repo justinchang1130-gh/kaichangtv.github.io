@@ -12,15 +12,12 @@
 <nav class="tabs" aria-label="Main">
   <a href="#home" aria-current="page">Portfolio</a>
   <a href="#classes">Class</a>
-  <div class="languages">
-    <button lang="en" aria-pressed="true">English</button>
-    <button lang="zh-Hant" aria-pressed="false">繁體中文</button>
-    <button lang="ko" aria-pressed="false">한국어</button>
-    <select aria-label="Language">
-      <option value="en" lang="en">English</option>
-      <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
-      <option value="ko" lang="ko">한국어</option>
-    </select>
+  <div class="languages" role="group" aria-label="Language">
+    <button lang="en" aria-label="English" aria-pressed="true">EN</button>
+    <span aria-hidden="true">/</span>
+    <button lang="zh-Hant" aria-label="繁體中文" aria-pressed="false">繁中</button>
+    <span aria-hidden="true">/</span>
+    <button lang="ko" aria-label="한국어" aria-pressed="false">KO</button>
   </div>
 </nav>
 <div id="portfolio-view">
