@@ -126,7 +126,7 @@ html[lang=zh-Hant] .languages button[lang=zh-Hant]{font-family:var(--type)}
 .class-banner{height:max(316px,32vh);padding:0 3%}
 .class-banner video{filter:brightness(.58)}
 .class-banner h1{font-size:clamp(23px,4.6vw,48px);line-height:1.12}
-.next-class{width:min(94%,960px);margin:clamp(26px,5vh,60px) auto}
+.next-class{width:min(94%,960px);margin:clamp(26px,5vh,60px) auto 0;padding-bottom:max(180px,34vh)}
 .class-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(8px,2vw,24px)}
 .class-info article{display:grid;grid-row:span 7;grid-template-rows:subgrid;align-items:center;padding:clamp(10px,2.5vw,34px);border:1px solid #595550;background:#292827;color:#e6e3df;line-height:1.5}
 .class-info article h2{margin:0;padding:0 0 10px;font:italic bold clamp(17px,4.25vw,34px)/1.25 Georgia,serif;letter-spacing:-.025em;color:#fff}
