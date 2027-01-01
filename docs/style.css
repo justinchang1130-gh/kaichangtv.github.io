@@ -128,7 +128,7 @@ html[lang=zh-Hant] .languages button[lang=zh-Hant]{font-family:var(--type)}
 .class-banner h1{font-size:clamp(23px,4.6vw,48px);line-height:1.12}
 .next-class{width:min(94%,960px);margin:clamp(26px,5vh,60px) auto 0;padding-bottom:max(180px,34vh)}
 .class-caption{display:flex;align-items:center;gap:clamp(14px,2vw,26px);text-align:left;padding:0 0 24px;font:700 clamp(24px,3vw,36px)/1.1 Georgia,serif;letter-spacing:-.04em;color:#faf7f1}
-.class-caption::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#e0c8a6,#a8967d88 52%,transparent)}
+.class-caption::after{content:"";transform:translateY(.3em);height:1px;flex:1;background:linear-gradient(90deg,#e0c8a6,#a8967d88 52%,transparent)}
 .class-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(8px,2vw,24px)}
 .class-info article{display:grid;grid-row:span 7;grid-template-rows:subgrid;align-items:center;padding:clamp(10px,2.5vw,34px);border:1px solid #595550;background:#292827;color:#e6e3df;line-height:1.7}
 .class-info article h2{margin:0;padding:0 0 10px;font:italic bold clamp(17px,4.25vw,34px)/1.25 Georgia,serif;letter-spacing:-.025em;color:#fff}
