@@ -1,0 +1,6 @@
+# Kai Chang
+- Keep the static site in docs/ with relative links. No build tools or hosted portfolio dependencies. Edit index.html for copy and links, style.css for layout, site.js for gallery and registration behavior.
+- Use docs/classes.js for confirmed events only. Confirm Taipei time, venue, rates, availability and the public Google Form responder URL. Never publish private responses or edit links. Confirm response receipt with the owner before advertising registration.
+- Preview docs/index.html at desktop and phone sizes. Test navigation, gallery, video destinations and class availability. Keep preview screenshots outside docs.
+- On a publish request, review the diff, commit relevant files, push main to origin and verify GitHub Pages at https://justinchang1130-gh.github.io/kaichangtv.github.io/ (main /docs). Handle Git yourself. Give graphical guidance for any required sign-in.
+- Leave kaichangtv.com, DNS and CNAME unchanged until explicit migration approval.
