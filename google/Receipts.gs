@@ -12,7 +12,7 @@ function enableReceipts(){
   if(ig.length>1||ig.some(i=>i.type!=='TEXT'))throw Error('Check Instagram question')
   const instagram=ig.length?f.getItemById(Number(ig[0].id)).asTextItem():f.addTextItem().setTitle('Instagram')
   instagram.setRequired(false)
-  if(instagram.getIndex()!==email.getIndex()+1)f.moveItem(instagram,email.getIndex()+1)
+  if(instagram.getIndex()!==email.getIndex()+1)f.moveItem(instagram.getIndex(),email.getIndex()+1)
   email.setTitle('Email').setHelpText('').setRequired(true).setValidation(FormApp.createTextValidation().requireTextIsEmail().build())
   if(!p.getProperty('receiptState'))p.setProperty('receiptState',JSON.stringify({since:Date.now(),ids:[]}))
   if(!ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==='sendReceipts'))
