@@ -66,7 +66,7 @@ function switchView() {
     if (view.hidden) video.pause()
     else video.play().catch(() => {})
   }
-  if (signup && !formFrame.src) formFrame.src = formFrame.dataset.src
+  if (signup && !window.kaiCustomForm && !formFrame.src) formFrame.src = formFrame.dataset.src
   if (signup || overview || location.hash === '#home') window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',switchView)

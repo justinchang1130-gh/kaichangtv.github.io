@@ -1,0 +1,25 @@
+{
+  "closed": false,
+  "classes": [
+    {
+      "start": 1799148600000,
+      "name": "HEELS Basic",
+      "time": "19:30–21:00",
+      "sold": true,
+      "handle": "base.taipei",
+      "venue": "基地base",
+      "address": "台北市大安區光復南路260巷50號 B1",
+      "fee": "$500/堂"
+    },
+    {
+      "start": 1799488800000,
+      "name": "HEELS (Beg/Int)",
+      "time": "18:00–20:00",
+      "sold": false,
+      "handle": "lab.studio2024",
+      "venue": "LAB.實驗舞蹈空間",
+      "address": "台北市中山區興安街112號2F-3",
+      "fee": "$600/堂，雙人團報 $1000/兩人"
+    }
+  ]
+}

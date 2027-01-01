@@ -4,7 +4,7 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 root=Path(__file__).resolve().parent
 docs=root/'docs'
-chars=set(''.join((docs/p).read_text() for p in ['index.html','languages.js','site.js']))
+chars=set(''.join((docs/p).read_text() for p in ['index.html','languages.js','site.js','registration.js']))
 for weight in ['Regular','Bold']:
     font=TTFont(root/f'swei-spring-main/CJK TC/SweiSpringCJKtc-{weight}.ttf')
     subsetter=subset.Subsetter()

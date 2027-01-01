@@ -2,12 +2,7 @@
 const translations = [
   ['.tabs a:first-child','關於 Kai','포트폴리오'],
   ['.tabs a[href="#classes"]','課程','클래스'],
-  ['.class-info article:first-child b','1/5（二）','1월 5일(화)'],
-  ['.class-info article:last-child b','1/9（六）','1월 9일(토)'],
   ['.class-caption','近期課程','다음 수업'],
-  ['.sold','已額滿','마감'],
-  ['.class-info article:first-child .price','NT$500／堂','1회 NT$500'],
-  ['.class-info article:last-child .price','NT$600／堂，雙人團報 NT$1,000／兩人','1회 NT$600 · 2인 동반 신청 시 총 NT$1,000'],
   ['.register','立即報名','수업 신청'],
   ['.back','← 返回','← 뒤로'],
   ['header p','舞者｜編舞家｜動作設計','댄서 · 안무가 · 무브먼트 코치'],
@@ -39,9 +34,10 @@ const translations = [
   ['.signup iframe','Kai Chang 台北課程報名','Kai Chang 타이베이 클래스 신청','title']
 ].map(([selector,zh,ko,attr]) => {
   const el = document.querySelector(selector)
+  if(!el)return null
   const en = attr ? el.getAttribute(attr) : el.textContent
   return {el,attr,en,'zh-Hant':zh,ko}
-})
+}).filter(Boolean)
 const choices = document.querySelectorAll('.languages button')
 function setLanguage(lang) {
   if (!['en','zh-Hant','ko'].includes(lang)) lang = 'en'
@@ -51,6 +47,7 @@ function setLanguage(lang) {
     else item.el.textContent = item[lang]
   }
   choices.forEach(button => button.setAttribute('aria-pressed',button.lang === lang))
+  document.dispatchEvent(new Event("languagechange-kai"))
   try { localStorage.setItem('kai-language',lang) } catch {}
 }
 choices.forEach(button => button.onclick = () => setLanguage(button.lang))

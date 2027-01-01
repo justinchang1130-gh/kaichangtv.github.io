@@ -172,3 +172,25 @@ html[lang=en] .register,html[lang=en] .back{font-style:italic}
 @media(max-width:768px){.class-banner{height:32vh}}
 @media(max-width:350px){.when time{letter-spacing:-.025em}}
 @media(max-width:380px){.class-info article h2{font-size:4.7vw}}
+
+/* Google Forms-backed registration */
+.signup iframe[hidden],.registration [hidden]{display:none}
+.class-info .notice{grid-column:1/-1}
+.registration{padding:0 4% 12vh;color:#e9e6dc;overflow-wrap:anywhere}
+.registration form{width:100%;font:16px/1.65 var(--type,Georgia),serif;margin:0}
+.registration h2{font-size:clamp(20px,4vw,28px);padding:0 0 16px;color:#fff5ce}
+.registration p,.registration label span{white-space:pre-line}
+.registration p{margin:0 0 16px}
+.registration form>p:first-of-type,.registration .payment{background:radial-gradient(ellipse at top right,#6a6344,transparent 65%),linear-gradient(145deg,#383838,#101010);border-radius:20px;padding:24px}
+.registration fieldset{min-width:0;border:0;margin:26px 0;padding:0}
+.registration legend{font-size:19px;color:#ffe8ae;padding:0}
+.registration fieldset p{color:#ccc;font-size:14px;margin:4px 0}
+.registration :is(input,textarea,select){margin:8px 0;padding:10px 14px;width:100%;height:auto;background:#171719;color:#fff;font:inherit;border-radius:10px;border:1px solid #666}
+.registration textarea{min-height:110px}
+.registration label{display:flex;align-items:start;gap:12px;border:1px solid #595750;border-radius:14px;margin-top:10px;padding:14px;cursor:pointer}
+.registration label:has(:checked){background:#393527;border-color:#ffe8ae}
+.registration label input{flex:none;width:18px;height:18px;margin:4px 0;accent-color:#ffe8ae}
+.registration button{float:none;display:block;margin:28px auto;width:auto;padding:8px 44px;background:#fff1bf;font:inherit}
+.registration button:disabled{opacity:.5}
+.registration [role=status]{text-align:center;color:#ffdda9}
+.class-info time:only-child{display:block}

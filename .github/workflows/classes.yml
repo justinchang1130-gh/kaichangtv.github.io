@@ -1,0 +1,34 @@
+name: Sync public class schedule
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions:
+  contents: write
+  pages: write
+concurrency: class-schedule
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Read the published schedule
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tests/registration.cjs
+          curl --fail --silent --show-error --location --retry 2 --max-time 30 'https://docs.google.com/forms/d/e/1FAIpQLScKdyqu-d5ihx4f0EkrKUoF_3q4E_qMX0h6HHVKtVDE7oxZbw/viewform?embedded=true&hl=en' | python3 google/read-public.py | node google/build-feed.cjs
+      - name: Publish only when the cards change
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- docs/class-feed.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- docs/class-feed.json
+          git commit -m 'Refresh public class schedule from Google Forms'
+          git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
