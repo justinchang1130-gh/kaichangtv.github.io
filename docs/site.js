@@ -51,14 +51,17 @@ const portfolioView = document.querySelector('#portfolio-view')
 const classView = document.querySelector('#classes')
 const signupView = document.querySelector('#signup')
 const formFrame = signupView.querySelector('iframe')
+const contactView = document.querySelector('#contact')
 function switchView() {
   const signup = location.hash === '#signup'
   const overview = location.hash === '#classes'
-  portfolioView.hidden = signup || overview
+  const contact = location.hash === '#contact'
+  contactView.hidden = !contact
+  portfolioView.hidden = signup || overview || contact
   classView.hidden = !overview
   signupView.hidden = !signup
   document.querySelectorAll('.tabs a').forEach(link => {
-    if (link.hash === (portfolioView.hidden ? '#classes' : '#home')) link.setAttribute('aria-current','page')
+    if (link.hash === (contact ? '#contact' : portfolioView.hidden ? '#classes' : '#home')) link.setAttribute('aria-current','page')
     else link.removeAttribute('aria-current')
   })
   for (const view of [portfolioView,classView]) {
@@ -67,7 +70,7 @@ function switchView() {
     else video.play().catch(() => {})
   }
   if (signup && !window.kaiCustomForm && !formFrame.src) formFrame.src = formFrame.dataset.src
-  if (signup || overview || location.hash === '#home') window.scrollTo(0,0)
+  if (contact || signup || overview || location.hash === '#home') window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',switchView)
 switchView()
