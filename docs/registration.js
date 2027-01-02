@@ -5,6 +5,11 @@ connectClasses(registrationEndpoint)
 function connectClasses(endpoint) {
   window.kaiCustomForm=Boolean(endpoint)
   const cards = document.querySelector('.class-info')
+  const register = document.querySelector('.register')
+  register.hidden=true
+  const month=document.createElement('div')
+  month.className='schedule-month'
+  cards.before(month)
   const signup = document.querySelector('#signup')
   const iframe = signup.querySelector('iframe')
   const panel = document.createElement('section')
@@ -20,7 +25,7 @@ function connectClasses(endpoint) {
     return node
   }
   const closedText=()=>local('Registration is closed.','目前暫停報名。','지금은 신청을 받지 않습니다.')
-  const emptyText=()=>local('No upcoming classes.','近期尚無課程。','예정된 수업이 없습니다.')
+  const emptyText=()=>local('New classes coming soon.','新課程即將公布。','새로운 수업이 곧 공개됩니다.')
   const changeText=()=>local('The form has changed. Reload before submitting.','報名資訊已更新，請重新整理後再填寫。','신청 정보가 변경되었습니다. 새로고침 후 다시 작성해 주세요.')
   iframe.hidden=Boolean(endpoint)
   panel.hidden=!endpoint
@@ -37,35 +42,59 @@ function connectClasses(endpoint) {
     const price=n=>'NT$'+Number(n).toLocaleString('en-US')
     return local(price(m[1])+' per class'+(m[2]?' · '+price(m[2])+' for two':''),'', '1회 '+price(m[1])+(m[2]?' · 2인 '+price(m[2]):''))
   }
+  function announcement(data){
+    const text=(data.announcement||'').trim()
+    const versions={}
+    const parts=text.split(/^(EN|ZH|KO)[:：]/gmi)
+    for(let i=1;i<parts.length;i+=2)versions[parts[i].toUpperCase()]=parts[i+1].trim()
+    return local(versions.EN,versions.ZH,versions.KO)||versions.EN||versions.ZH||versions.KO||text||emptyText()
+  }
   function drawCards(data=model){
     cards.replaceChildren()
-    if(data.closed || !data.classes.length){
-      cards.append(element('p',data.closed?closedText():emptyText(),'notice'))
+    month.textContent=''
+    register.hidden=data.closed || !data.classes.length
+    if(register.hidden){
+      if(!dirty&&!sent){
+        panel.hidden=false
+        iframe.hidden=true
+        panel.replaceChildren(element('p',announcement(data),'notice'))
+      }
+      cards.append(element('p',announcement(data),'notice'))
       return
     }
-    for(const c of data.classes.slice(0,2)){
+    const visible=data.classes.slice(0,2)
+    const format=new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric',timeZone:'Asia/Taipei'})
+    month.textContent=[...new Set(visible.map(c=>format.format(c.start)))].join(' – ')
+    for(const c of visible){
       const card=element('article'), when=element('div',null,'when')
-      const time=element('time',date(c)+' · '+c.time)
+      const day=new Date(c.start+28800000)
+      const weekday=day.getUTCDay()
+      const label=[day.getUTCMonth()+1,day.getUTCDate()].map(n=>String(n).padStart(2,'0')).join(' / ')
+      const time=element('time',label+'　'+local(['SUN','MON','TUE','WED','THU','FRI','SAT'][weekday],'日一二三四五六'[weekday],'일월화수목금토'[weekday]))
       time.dateTime=new Date(c.start).toISOString()
-      when.append(time)
+      when.append(time,element('span',c.time))
       const link=element(c.handle?'a':'span',c.handle?'@'+c.handle:'')
       if(c.handle){
         link.href='https://www.instagram.com/'+encodeURIComponent(c.handle)+'/'
         link.target='_blank'
         link.rel='noopener'
       }
-      card.append(element('h2',c.name),when,element('strong',c.venue),link,element('address',c.address),element('p',fee(c),'price'))
-      if(c.sold) card.append(element('span',local('Sold out','已額滿','마감'),'sold'))
+      const studio=element('div',c.venue)
+      if(c.handle)studio.append(link)
+      const details=element('div',null,'studio')
+      details.append(studio)
+      if(c.sold)details.append(element('span',local('Sold out','已額滿','마감'),'sold'))
+      card.append(when,element('h2',c.name),details,element('address',c.address),element('div',fee(c),'price'))
       cards.append(card)
     }
   }
   // Paint the public schedule independently of Google's slower form request.
-  let snapshot, reading=false, readAt=0
+  let snapshot, reading=false, readAt=0, nativeFallback=false, syncedAt=0
   function redraw(){
-    if(!model && snapshot)drawCards({closed:snapshot.closed,classes:snapshot.classes.filter(c=>c.start>Date.now())})
+    if(!model && snapshot)drawCards({...snapshot,classes:snapshot.classes.filter(c=>c.start>Date.now())})
   }
   async function refresh(){
-    if(model||reading||document.hidden)return
+    if(reading||document.hidden)return
     redraw()
     if(Date.now()-readAt<900000)return
     reading=true
@@ -74,10 +103,20 @@ function connectClasses(endpoint) {
       if(!result.ok)throw Error()
       const data=await result.json()
       if(!Array.isArray(data.classes))throw Error()
+      if(data.announcement!=null && !dirty && !busy && !sent && !model?.classes?.some(c=>c.start>Date.now())){
+        model=undefined
+        nativeFallback=false
+      }
       snapshot=data
       readAt=Date.now()
       redraw()
+      if(!register.hidden && nativeFallback){
+        panel.hidden=true
+        iframe.hidden=false
+        if(!iframe.src)iframe.src=iframe.dataset.src
+      }
     }catch{
+      if(!model&&!snapshot)register.hidden=false
       if(!model&&!snapshot)cards.replaceChildren(element('p',local('Check the form for upcoming classes.','請至報名表查看近期課程。','신청서에서 일정을 확인해 주세요.'),'notice'))
     }finally{reading=false}
   }
@@ -99,12 +138,12 @@ function connectClasses(endpoint) {
   }
   function render(){
     drawCards()
-    if(dirty||busy||sent)return
+    if(dirty||busy||sent||register.hidden)return
     panel.replaceChildren()
     iframe.hidden=true
     panel.hidden=false
-    if(model.closed || !model.classes.some(c=>!c.sold)){
-      panel.append(element('p',model.closed||model.classes.length?closedText():emptyText()))
+    if(!model.classes.some(c=>!c.sold)){
+      panel.append(element('p',closedText()))
       return
     }
     const form=element('form')
@@ -205,7 +244,6 @@ function connectClasses(endpoint) {
     if(!response.ok)throw Error()
     return response.json()
   }
-  let nativeFallback=false, syncedAt=0
   async function sync(){
     if(!['#classes','#signup'].includes(location.hash)||document.hidden||busy||loading||nativeFallback||Date.now()-syncedAt<60000)return
     loading=true
@@ -229,6 +267,8 @@ function connectClasses(endpoint) {
       }
     }catch{
       if(!dirty&&!sent){
+        if(snapshot && register.hidden)return
+        if(!snapshot)register.hidden=false
         nativeFallback=true
         panel.hidden=true
         iframe.hidden=false
