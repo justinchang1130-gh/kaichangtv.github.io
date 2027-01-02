@@ -378,6 +378,13 @@ html:not([lang=en]) #home p{
 .gallery .performance-row img{height:auto;aspect-ratio:2/3;object-fit:cover}
 .gallery .strip .clip[aria-pressed=true] video{width:var(--w);height:var(--h);object-fit:contain;inset:auto;left:var(--x);top:var(--y)}
 
+/* Adapt the portfolio to changes in the number of photos. */
+.strip > :is(.portrait-row,.performance-row):empty,
+.rail:not(:has(.portrait-row button,.performance-row button)) .expand,
+.headshots:not(:has(.rail .photo)) .rail{display:none}
+.performance-row:has(> :nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}
+.performance-row:has(> :nth-child(3)) .clip,.performance-row .clip:only-child{grid-column:1/-1}
+
 .register[hidden]{display:none}
 .class-info .notice,.registration .notice{
   white-space:pre-line;overflow-wrap:anywhere;text-align:center;

@@ -70,8 +70,8 @@ window.addEventListener('resize', resetPhoto)
 window.addEventListener('scroll', resetPhoto, {passive:true})
 
 const clipButton = document.querySelector('.clip')
-const clip = clipButton.querySelector('video')
-clip.onended = resetPhoto
+const clip = clipButton?.querySelector('video')
+if (clip) clip.onended = resetPhoto
 document.querySelectorAll('.rail').forEach(rail=>{
   const strip=rail.querySelector('.strip'), button=rail.querySelector('.expand')
   const reverse=!!rail.closest('.gallery')
