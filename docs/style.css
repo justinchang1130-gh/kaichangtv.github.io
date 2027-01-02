@@ -137,7 +137,7 @@ html[lang=zh-Hant] .languages button[lang=zh-Hant]{font-family:var(--type)}
 #classes{background:#060709}
 .next-class{width:min(890px,91vw);margin:0 auto;padding:42px 0 100px}
 #classes .class-caption,.class-info,.schedule-month{font:15px/1.5 "Helvetica Neue","PingFang TC",sans-serif;color:#f6f6f8}
-.next-class .class-caption{margin:0;padding:0;text-align:center;font-size:22px;letter-spacing:2px}
+#classes .class-caption{margin:0;padding:0;text-align:center;font-size:30px;letter-spacing:2px}
 .schedule-month{font:11px Menlo,monospace;text-transform:uppercase;letter-spacing:1px;color:#aaaeb5;margin-bottom:20px}
 .class-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left}
 .class-info article{
@@ -158,7 +158,6 @@ html[lang=zh-Hant] .languages button[lang=zh-Hant]{font-family:var(--type)}
 .next-class .register{margin-top:44px}
 @media(max-width:700px){
   .next-class{padding-top:22px}
-  .next-class .class-caption{font-size:18px}
   .schedule-month{margin-bottom:14px}
   .class-info{grid-template-columns:1fr;gap:10px}
   .class-info article{min-height:288px;padding:17px}
