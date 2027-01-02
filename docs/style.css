@@ -166,26 +166,7 @@ html[lang=zh-Hant] .languages button[lang=zh-Hant]{font-family:var(--type)}
   .class-info address,.class-info a{font-size:12px}
   .class-info .price{font-size:13px;padding-top:16px}
 }
-.register{
-  display:inline-grid;place-items:center;position:relative;isolation:isolate;
-  width:min(248px,84%);min-height:64px;margin-top:64px;padding:12px 40px;
-  border-radius:17px;color:#fff4dc;font-size:20px;font-weight:bold;line-height:1.35;
-  background:radial-gradient(ellipse at 10% 0%,#404043,transparent 58%),linear-gradient(115deg,#171719,#101012 65%,#492209);
-  box-shadow:inset -2px 0 2px #fff3bc,inset -7px 0 7px #ffae13,inset -15px 0 16px #f76400,inset 0 1px 1px #ffffff50,0 6px 15px #0006;
-  transition:filter .2s
-}
-.register::before{
-  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
-  box-shadow:10px 0 20px -7px #ff8d19,18px 0 42px -9px #ff750080;
-  clip-path:inset(-100% -40% -100% 50%)
-}
-.register::after{
-  content:"";position:absolute;inset:0 auto 0 0;width:30%;border-radius:inherit;
-  background:repeating-conic-gradient(from 0deg at 128px 50%,#fff3 0deg .65deg,transparent .65deg 4deg);
-  -webkit-mask:radial-gradient(circle at 128px 50%,transparent 70px,#0005 71px 75px,transparent 76px 84px,#000 85px 94px,transparent 95px)
-}
-.register:hover,.register:focus-visible{opacity:1;filter:brightness(1.22)}
-.register:focus-visible{outline:2px solid #fff4dc;outline-offset:5px}
+.register{display:inline-block;margin-top:64px;padding:13px 42px;border-radius:32px;background:#eee;color:#212121;font-weight:bold}
 html[lang=en] .register,html[lang=en] .back{font-style:italic}
 .back{display:flex;align-items:center;height:48px;padding-left:18px;color:#eee}
 .signup iframe{height:calc(100vh - 104px);height:calc(100dvh - 104px)}
