@@ -10,9 +10,10 @@ const translations = [
   ['.back','← 返回','← 뒤로'],
   ['header p','舞者｜編舞家｜動作設計','댄서 | 안무가 | 무브먼트 코치'],
   ['#about','關於 Kai','카이 소개'],
-  ['.bio p:first-child','Kai Chang 是來自台灣的舞者、編舞家。2019 年，他前往洛杉磯，繼續發展舞蹈事業。','카이 창(Kai Chang)은 대만 출신 댄서이자 안무가입니다. 2019년 미국 로스앤젤레스로 건너가 댄서로 활동해 왔습니다.'],
-  ['.bio p:nth-child(2)','Kai 曾師從國際知名舞蹈老師 JoJo Gomez、Haley Messick，並與 Bobby Newberry、Dolores Ninja、Eric Sanchez、Marie Poppins 等國際編舞家合作，累積豐富的專業舞蹈經驗。','카이는 세계적으로 저명한 댄스 강사 JoJo Gomez와 Haley Messick에게 사사했습니다. 또한 Bobby Newberry, Dolores Ninja, Eric Sanchez, Marie Poppins 등 세계적인 안무가들과 협업하며 전문 댄서로서 풍부한 경험을 쌓았습니다.'],
-  ['.bio p:last-child','Kai 以他鮮明又多元的編舞風格著稱，曾在洛杉磯世界知名的 Millennium Dance Complex 舞蹈教室授課，並在洛杉磯與台北舉辦多場工作坊。除了舞蹈，他也從事模特兒與動作設計工作，曾參與洛杉磯時裝週（LAFW），也曾登上《Vogue Italia》，並與 Levi’s TW 合作。','개성 있는 안무로 주목받는 카이는 로스앤젤레스의 밀레니엄 댄스 콤플렉스에서 수업을 진행했고, 로스앤젤레스와 타이베이에서 여러 차례 워크숍을 열었습니다. 모델이자 무브먼트 코치로도 활동하며 로스앤젤레스 패션 위크(LAFW)에 참여하고 Vogue Italia, Levi’s와 협업했습니다.'],
+  ['.bio p:first-child','Kai Chang 是來自台灣的舞者與編舞家。2019 年，他前往洛杉磯發展舞蹈事業，並於 2024 年返回亞洲，目前活躍於台灣與首爾兩地，從事舞蹈創作、演出及教學工作。','카이 창(Kai Chang)은 대만 출신의 댄서이자 안무가입니다. 2019년 댄서로서 활동의 폭을 넓히기 위해 로스앤젤레스로 건너갔고, 2024년 아시아로 돌아왔습니다. 현재는 대만과 서울을 오가며 안무 창작과 공연, 교육 활동을 이어가고 있습니다.'],
+  ['.bio p:nth-child(2)','Kai 曾師從國際知名舞蹈老師 JoJo Gomez、Haley Messick，並與 Bobby Newberry、Dolores Ninja、Eric Sanchez、Marie Poppins 等國際編舞家合作，累積豐富的專業舞蹈經驗。','카이는 세계적으로 저명한 댄스 강사 JoJo Gomez와 Haley Messick을 사사했습니다. 또한 Bobby Newberry, Dolores Ninja, Eric Sanchez, Marie Poppins 등 세계적인 안무가들과 협업하며 전문 댄서로서 풍부한 경험을 쌓았습니다.'],
+  ['.bio p:nth-child(3)','他接受過 Heels、Jazz Funk、Voguing、Hip-Hop 及 Waacking 等多元舞風的專業訓練，尤以 Heels 與 Jazz Funk 見長。','힐댄스(Heels), 재즈 펑크(Jazz Funk), 보깅(Voguing), 힙합(Hip-Hop), 왁킹(Waacking) 등 다양한 장르에서 전문적인 훈련을 받았으며, 특히 힐댄스와 재즈 펑크에 강점을 보입니다.'],
+  ['.bio p:last-child','Kai 以他鮮明又多元的編舞風格著稱，曾在洛杉磯世界知名的 Millennium Dance Complex 舞蹈教室授課，並在洛杉磯與台北舉辦多場工作坊。除了舞蹈，他也從事模特兒與動作設計工作，曾參與洛杉磯時裝週（LAFW），也曾登上《Vogue Italia》，並與 Levi’s TW 合作。','개성 있는 안무와 폭넓은 스타일로 잘 알려진 카이는 로스앤젤레스의 세계적인 댄스 스튜디오 밀레니엄 댄스 컴플렉스(Millennium Dance Complex)에서 수업을 진행했으며, 로스앤젤레스와 타이베이에서 여러 차례 워크숍을 열었습니다. 모델과 무브먼트 코치로도 활동하고 있습니다. 로스앤젤레스 패션 위크(LAFW)에 참여했으며, 《Vogue Italia》에 소개된 바 있고 Levi’s TW와도 협업했습니다.'],
   ['#videos','編舞作品','안무 영상'],
   ['.headshots .expand','更多形象照','프로필 사진 더 보기','aria-label'],
   ['.gallery .expand','更多演出紀錄','공연 더 보기','aria-label'],
@@ -45,18 +46,10 @@ const translations = [
   const en = attr ? el.getAttribute(attr) : el.textContent
   return {el,attr,en,'zh-Hant':zh,ko}
 }).filter(Boolean)
-const trainingBio = document.createElement('p')
-const trainingText = {
-  'zh-Hant': '他接受過 Heels、Jazz Funk、Voguing、Hip-Hop 及 Waacking 等多元舞風的專業訓練，尤以 Heels 與 Jazz Funk 見長。',
-  ko: '힐댄스(Heels), 재즈 펑크(Jazz Funk), 보깅(Voguing), 힙합(Hip-Hop), 왁킹(Waacking) 등 다양한 장르에서 전문적인 훈련을 받았으며, 특히 힐댄스와 재즈 펑크에 강점을 보입니다.'
-}
-document.querySelector('.bio p:nth-child(2)').after(trainingBio)
 const choices = document.querySelectorAll('.languages button')
 function setLanguage(lang) {
   if (!['en','zh-Hant','ko'].includes(lang)) lang = 'en'
   document.documentElement.lang = lang
-  trainingBio.hidden = !trainingText[lang]
-  trainingBio.textContent = trainingText[lang] || ''
   for (const item of translations) {
     if (item.attr) item.el.setAttribute(item.attr,item[lang])
     else item.el.textContent = item[lang]
