@@ -391,13 +391,13 @@ html:not([lang=en]) #home p{
   margin:clamp(32px,6vw,76px) auto;font-size:clamp(20px,3vw,32px);line-height:1.5
 }
 
-@media(max-width:768px){
+@media(max-width:768px), (any-pointer:coarse){
   #portfolio-view .photo[aria-pressed=true]{transform:none;transition:none}
   #portfolio-view .photo[aria-pressed=true] img{
     position:fixed;left:var(--x);top:var(--y);width:var(--w);height:var(--h);
     object-fit:contain;transform:none;z-index:11;cursor:zoom-out;
   }
 }
-@media(max-width:768px) and (prefers-reduced-motion:no-preference){
+@media(prefers-reduced-motion:no-preference) and (max-width:768px), (prefers-reduced-motion:no-preference) and (any-pointer:coarse){
   #portfolio-view .photo[aria-pressed=true] img{animation:clip-in .22s ease-out}
 }

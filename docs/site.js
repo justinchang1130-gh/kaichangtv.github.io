@@ -45,7 +45,7 @@ document.querySelectorAll('.photo, .clip').forEach(photo => {
       photo.style.setProperty('--start-x',frame.x+frame.width/2-innerWidth/2+'px')
       photo.style.setProperty('--start-y',frame.y+frame.height/2-innerHeight/2+'px')
       photo.style.setProperty('--start-scale',frame.width/width)
-    } else if (matchMedia('(max-width:768px)').matches) {
+    } else if (matchMedia('(max-width:768px), (any-pointer:coarse)').matches) {
       // Reserve the thumbnail's space while the original image fits the viewport.
       const img = photo.querySelector('img')
       const frame = img.getBoundingClientRect()
