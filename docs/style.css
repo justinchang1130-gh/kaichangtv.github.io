@@ -272,3 +272,21 @@ nav+.ig img{width:18px}
 nav+.ig:after{height:13px;background:#ffffff66}
 .languages{right:1vw;padding:0}
 }
+.register{
+ position:relative;display:inline-grid;place-items:center;width:min(268px,82%);height:44px;padding:0 24px;
+ border-radius:999px;background:linear-gradient(#fff,#f5f7fc);color:#10141c;
+ font:600 15px/1.2 -apple-system,BlinkMacSystemFont,Arial,sans-serif;
+ box-shadow:0 0 12px #e2eaff30,0 0 34px #adbded35,inset 0 -1px 2px #bbc6da66;
+ transition:transform .28s,box-shadow .32s,text-indent .3s
+}
+html[lang=en] .register{font-style:normal}
+html:not([lang=en]) .register{font-family:var(--type)}
+.register::after{
+ content:"";position:absolute;right:26px;width:16px;height:16px;background:currentColor;
+ clip-path:polygon(0 45%,79% 45%,50% 16%,57% 9%,98% 50%,57% 91%,50% 84%,79% 55%,0 55%);
+ opacity:0;transform:translateX(-12px);transition:opacity .25s,transform .32s
+}
+.register:is(:hover,:focus-visible){opacity:1;transform:translateY(-2px);text-indent:-10px;box-shadow:0 0 16px #e0efff66,0 0 44px #9fbeff66}
+.register:is(:hover,:focus-visible)::after{opacity:1;transform:none}
+.register:active{transform:scale(.965);transition-duration:.1s;box-shadow:0 0 15px #baccff55}
+@media(prefers-reduced-motion:reduce){.register,.register::after{transition:none}}
