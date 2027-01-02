@@ -45,6 +45,21 @@ document.querySelectorAll('.photo, .clip').forEach(photo => {
       photo.style.setProperty('--start-x',frame.x+frame.width/2-innerWidth/2+'px')
       photo.style.setProperty('--start-y',frame.y+frame.height/2-innerHeight/2+'px')
       photo.style.setProperty('--start-scale',frame.width/width)
+    } else if (matchMedia('(max-width:768px)').matches) {
+      // Reserve the thumbnail's space while the original image fits the viewport.
+      const img = photo.querySelector('img')
+      const frame = img.getBoundingClientRect()
+      const ratio = img.naturalWidth ? img.naturalWidth / img.naturalHeight : frame.width / frame.height
+      const width = Math.min(innerWidth - 24, (innerHeight - 32) * ratio)
+      const height = width / ratio
+      photo.style.height = r.height + 'px'
+      const x = (innerWidth - width) / 2
+      const y = (innerHeight - height) / 2
+      for (const [key,value] of Object.entries({x,y,w:width,h:height}))
+        photo.style.setProperty('--'+key,value+'px')
+      photo.style.setProperty('--start-x',frame.x+frame.width/2-innerWidth/2+'px')
+      photo.style.setProperty('--start-y',frame.y+frame.height/2-innerHeight/2+'px')
+      photo.style.setProperty('--start-scale',Math.min(frame.width/width,frame.height/height))
     } else {
       const scale = Math.min(1.85, (innerWidth-12)/r.width, (innerHeight-12)/r.height)
       photo.style.setProperty('--zoom', scale)

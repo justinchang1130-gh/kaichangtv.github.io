@@ -83,7 +83,7 @@ button.photo:hover{opacity:1}
 #blur{position:fixed;inset:0;z-index:10;background:#0005;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:zoom-out}
 .photo[aria-pressed=true]{z-index:11;cursor:zoom-out;transform:translate(var(--dx),var(--dy)) scale(var(--zoom))}
 @media(prefers-reduced-motion:reduce){button.photo{transition:none}}
-@media(max-width:768px){main:not(:has(.photo[aria-pressed=true])){overflow-x:clip}}
+@media(max-width:768px){main{overflow-x:clip}}
 .tabs{display:flex;justify-content:center;gap:clamp(24px,4vw,56px);height:56px;background:#212121;border-bottom:1px solid #393939}
 .tabs > a{display:grid;place-items:center;padding:0 6px;color:#bbb;border-bottom:2px solid transparent;font:italic bold 18px/1.2 Georgia,serif}
 .tabs > a[aria-current],.tabs > a:hover{color:white;border-color:currentColor;opacity:1}
@@ -389,4 +389,15 @@ html:not([lang=en]) #home p{
 .class-info .notice,.registration .notice{
   white-space:pre-line;overflow-wrap:anywhere;text-align:center;
   margin:clamp(32px,6vw,76px) auto;font-size:clamp(20px,3vw,32px);line-height:1.5
+}
+
+@media(max-width:768px){
+  #portfolio-view .photo[aria-pressed=true]{transform:none;transition:none}
+  #portfolio-view .photo[aria-pressed=true] img{
+    position:fixed;left:var(--x);top:var(--y);width:var(--w);height:var(--h);
+    object-fit:contain;transform:none;z-index:11;cursor:zoom-out;
+  }
+}
+@media(max-width:768px) and (prefers-reduced-motion:no-preference){
+  #portfolio-view .photo[aria-pressed=true] img{animation:clip-in .22s ease-out}
 }
