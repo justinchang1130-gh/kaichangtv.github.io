@@ -16,7 +16,12 @@ const backdrop = document.querySelector('#blur')
 let activePhoto
 function resetPhoto() {
   if (!activePhoto) return
+  if (activePhoto === clipButton) {
+    clip.pause()
+    clip.load()
+  }
   activePhoto.setAttribute('aria-pressed', 'false')
+  activePhoto.style.height = ""
   activePhoto = null
   backdrop.hidden = true
 }
@@ -25,18 +30,36 @@ function offset(center, size, limit) {
   const margin = size / 2 + 6
   return Math.max(margin - center, Math.min(0, limit - margin - center))
 }
-document.querySelectorAll('.photo').forEach(photo => {
+document.querySelectorAll('.photo, .clip').forEach(photo => {
   photo.onclick = () => {
     if (activePhoto === photo) return resetPhoto()
     resetPhoto()
     const r = photo.getBoundingClientRect()
-    const scale = Math.max(1.12, Math.min(1.85, (innerWidth-12)/r.width, (innerHeight-12)/r.height))
-    photo.style.setProperty('--zoom', scale)
-    photo.style.setProperty('--dx', offset(r.x+r.width/2, r.width*scale, innerWidth)+'px')
-    photo.style.setProperty('--dy', offset(r.y+r.height/2, r.height*scale, innerHeight)+'px')
+    if (photo === clipButton) {
+      const frame = clip.getBoundingClientRect()
+      const width = Math.min(innerWidth-12, (innerHeight-12)*16/9, Math.max(frame.width*2.25, innerWidth*.75))
+      photo.style.height=r.height+'px'
+      for(const [key,value] of Object.entries({x:(innerWidth-width)/2,y:(innerHeight-width*9/16)/2,w:width,h:width*9/16,dx:0,dy:0}))
+        photo.style.setProperty('--'+key,value+'px')
+      photo.style.setProperty('--zoom',1)
+      photo.style.setProperty('--start-x',frame.x+frame.width/2-innerWidth/2+'px')
+      photo.style.setProperty('--start-y',frame.y+frame.height/2-innerHeight/2+'px')
+      photo.style.setProperty('--start-scale',frame.width/width)
+    } else {
+      const scale = Math.min(1.85, (innerWidth-12)/r.width, (innerHeight-12)/r.height)
+      photo.style.setProperty('--zoom', scale)
+      photo.style.setProperty('--dx', offset(r.x+r.width/2, r.width*scale, innerWidth)+'px')
+      photo.style.setProperty('--dy', offset(r.y+r.height/2, r.height*scale, innerHeight)+'px')
+      if(photo.closest('.strip')){
+        const img=photo.querySelector('img, video').getBoundingClientRect()
+        photo.style.height=r.height+'px'
+        for (const [key,value] of Object.entries({x:img.x,y:img.y,w:img.width,h:img.height})) photo.style.setProperty('--'+key,value+'px')
+      }
+    }
     activePhoto = photo
     backdrop.hidden = false
     photo.setAttribute('aria-pressed', 'true')
+    if (photo === clipButton) clip.play().catch(() => { if (clip.paused) resetPhoto() })
   }
 })
 backdrop.onclick = resetPhoto
@@ -45,6 +68,36 @@ window.addEventListener('keydown', e => {
 })
 window.addEventListener('resize', resetPhoto)
 window.addEventListener('scroll', resetPhoto, {passive:true})
+
+const clipButton = document.querySelector('.clip')
+const clip = clipButton.querySelector('video')
+clip.onended = resetPhoto
+document.querySelectorAll('.rail').forEach(rail=>{
+  const strip=rail.querySelector('.strip'), button=rail.querySelector('.expand')
+  const reverse=!!rail.closest('.gallery')
+  function update(){
+    if(!strip.clientWidth) return
+    const end=Math.abs(strip.scrollLeft)>=(strip.scrollWidth-strip.clientWidth)/2
+    const left=reverse!==end
+    button.classList.toggle('prev',left)
+    button.classList.toggle('next',!left)
+    button.dataset.back=String(end)
+    const lang=document.documentElement.lang
+    button.setAttribute('aria-label',end?({'zh-Hant':'返回','ko':'이전'}[lang]||'Back'):button.dataset.more)
+  }
+  function localize(){button.dataset.more=button.getAttribute('aria-label');update()}
+  localize()
+  document.addEventListener('languagechange-kai',localize)
+  button.onclick=()=>{
+    resetPhoto()
+    strip.scrollTo({left:button.dataset.back==='true'?0:(reverse?-1:1)*strip.scrollWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+  }
+  strip.addEventListener('scroll',()=>{
+    resetPhoto()
+    update()
+  },{passive:true})
+  new ResizeObserver(update).observe(strip)
+})
 
 // Leave the iframe mounted between visits to preserve unfinished responses.
 const portfolioView = document.querySelector('#portfolio-view')
@@ -64,6 +117,7 @@ function switchView() {
     if (link.hash === (contact ? '#contact' : portfolioView.hidden ? '#classes' : '#home')) link.setAttribute('aria-current','page')
     else link.removeAttribute('aria-current')
   })
+  if (portfolioView.hidden) resetPhoto()
   for (const view of [portfolioView,classView]) {
     const video = view.querySelector('video')
     if (view.hidden) video.pause()
