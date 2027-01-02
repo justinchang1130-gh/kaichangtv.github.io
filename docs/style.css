@@ -260,3 +260,15 @@ h2{color:#d7dee9}
 #home{height:76svh}
 :root{--sky:radial-gradient(ellipse 85% 94% at 54% -8%,#888786,#48546a 42%,#08090b 100%)}
 }
+
+.ig{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#e2ebfa;font:14px/1.2 Menlo,monospace;transition:filter .2s,transform .2s}
+.ig img{width:23px;filter:brightness(0) invert(93%)}
+.ig:hover,.ig:focus-visible{opacity:1;filter:drop-shadow(0 0 5px #acccff);transform:translateY(-1px)}
+nav+.ig{position:fixed;z-index:10;right:calc(5vw + 121px);top:12px;width:40px;height:44px}
+nav+.ig:after{content:"";position:absolute;right:0;height:14px;width:1px;background:#ffffff38}
+@media(max-width:600px){
+nav+.ig{right:calc(21.1vw + 2px);top:6px;width:28px}
+nav+.ig img{width:18px}
+nav+.ig:after{height:13px;background:#ffffff66}
+.languages{right:1vw;padding:0}
+}
