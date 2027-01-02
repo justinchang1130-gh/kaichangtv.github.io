@@ -8,7 +8,7 @@ const translations = [
   ['.line-community p','接收 Kai 的課程訊息以及上課影片連結','Kai의 수업 소식과 수업 영상 링크를 받아보세요.'],
   ['.line-community a','加入社群','LINE 커뮤니티 참여하기'],
   ['.back','← 返回','← 뒤로'],
-  ['header p','舞者｜編舞家｜動作設計','댄서 · 안무가 · 무브먼트 코치'],
+  ['header p','舞者｜編舞家｜動作設計','댄서 | 안무가 | 무브먼트 코치'],
   ['#about','關於 Kai','카이 소개'],
   ['.bio p:first-child','Kai Chang 是來自台灣的舞者、編舞家。2019 年，他前往洛杉磯，繼續發展舞蹈事業。','카이 창(Kai Chang)은 대만 출신 댄서이자 안무가입니다. 2019년 미국 로스앤젤레스로 건너가 댄서로 활동해 왔습니다.'],
   ['.bio p:nth-child(2)','Kai 曾與 Bobby Newberry、JoJo Gomez、Haley Messick、Dolores Ninja、Eric Sanchez、Marie Poppins 等世界知名舞蹈老師合作。他曾接受 Heels、Jazz Funk、Voguing、Hip-Hop 和 Waacking 等多種舞風的訓練。','카이는 Bobby Newberry, JoJo Gomez, Haley Messick, Dolores Ninja, Eric Sanchez, Marie Poppins 등과 함께 작업했습니다. 힐댄스(Heels), 재즈 펑크(Jazz Funk), 보깅(Voguing), 힙합(Hip-Hop), 왁킹(Waacking) 등 다양한 장르의 춤을 체계적으로 배웠습니다.'],
@@ -50,6 +50,15 @@ function setLanguage(lang) {
     if (item.attr) item.el.setAttribute(item.attr,item[lang])
     else item.el.textContent = item[lang]
   }
+  if(lang!=='en'){
+    const subtitle=document.querySelector('#home p')
+    const parts=subtitle.textContent.split(/([|｜])/)
+    subtitle.replaceChildren(...parts.map((text,i)=>{
+      const span=document.createElement('span')
+      span.textContent=i%2?'|':text.trim()
+      return span
+    }))
+  }
   choices.forEach(button => button.setAttribute('aria-pressed',button.lang === lang))
   document.dispatchEvent(new Event("languagechange-kai"))
   try { localStorage.setItem('kai-language',lang) } catch {}
@@ -58,3 +67,7 @@ choices.forEach(button => button.onclick = () => setLanguage(button.lang))
 let preferred = 'en'
 try { preferred = localStorage.getItem('kai-language') } catch {}
 setLanguage(preferred)
+
+new ResizeObserver(([entry])=>{
+  if(entry.contentRect.width) document.querySelector('#home').style.setProperty('--title-width',entry.contentRect.width+'px')
+}).observe(document.querySelector('#home h1'))
