@@ -1,6 +1,5 @@
 // Keep the heading as static, accessible text. Only the reflected light changes.
-;(() => {
-  const title = document.querySelector('.class-banner h1')
+;document.querySelectorAll('#home h1, .class-banner h1').forEach(title => {
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   const canvas = document.createElement('canvas')
   const light = document.createElement('canvas')
@@ -67,4 +66,4 @@
   new IntersectionObserver(([entry])=>{ visible=entry.isIntersecting; update() }).observe(title)
   motion.addEventListener('change',update)
   document.addEventListener('visibilitychange',update)
-})()
+})
