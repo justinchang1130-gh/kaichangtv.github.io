@@ -306,11 +306,9 @@ html:not([lang=en]) .register{font-family:var(--type)}
 }
 html:not([lang=en]) #home p{
  align-self:center;display:flex;justify-content:space-between;align-items:center;
- width:var(--title-width);white-space:nowrap;line-height:1.4;
- font-size:clamp(13px,calc(var(--title-width) / 16),26px);
+ width:calc(var(--title-width)*.91);min-width:max-content;column-gap:.38em;white-space:nowrap;line-height:30px;
  letter-spacing:.04em
 }
-html[lang=zh-Hant] #home p{font-size:clamp(14px,calc(var(--title-width) / 15),27px);letter-spacing:.09em}
 #home p span:nth-child(even){font:400 .94em/1 Arial,sans-serif;opacity:.85}
 
 
