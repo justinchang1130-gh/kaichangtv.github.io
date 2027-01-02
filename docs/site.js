@@ -71,3 +71,7 @@ function switchView() {
 }
 window.addEventListener('hashchange',switchView)
 switchView()
+
+function shadeNav(){document.querySelector('.tabs').classList.toggle('scrolled',scrollY>30)}
+addEventListener('scroll',shadeNav,{passive:true})
+shadeNav()
