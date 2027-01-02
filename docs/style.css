@@ -227,7 +227,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--sky) 
   width:0;height:1px;background:#fff;box-shadow:0 0 8px #fff9;
   transition:width .3s cubic-bezier(.22,.7,.3,1)
 }
-.tabs a[aria-current]::after{width:24px}
+.tabs a[aria-current]::after{width:calc(100% - 4px)}
 .tabs a:focus-visible::after{width:100%}
 @media(hover:hover){.tabs a:hover::after{width:100%}}
 @media(prefers-reduced-motion:reduce){.tabs a::after{transition:none}}
