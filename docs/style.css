@@ -391,13 +391,9 @@ html:not([lang=en]) #home p{
   margin:clamp(32px,6vw,76px) auto;font-size:clamp(20px,3vw,32px);line-height:1.5
 }
 
-@media(max-width:768px), (any-pointer:coarse){
-  #portfolio-view .photo[aria-pressed=true]{transform:none;transition:none}
-  #portfolio-view .photo[aria-pressed=true] img{
-    position:fixed;left:var(--x);top:var(--y);width:var(--w);height:var(--h);
-    object-fit:contain;transform:none;z-index:11;cursor:zoom-out;
-  }
-}
-@media(prefers-reduced-motion:no-preference) and (max-width:768px), (prefers-reduced-motion:no-preference) and (any-pointer:coarse){
-  #portfolio-view .photo[aria-pressed=true] img{animation:clip-in .22s ease-out}
+#portfolio-view .photo.touch-zoom{visibility:hidden;transform:none;transition:none}
+#blur:not([hidden]){display:grid;place-items:center}
+#blur img{height:auto;max-width:calc(100% - 24px);max-height:calc(100% - 32px);object-fit:contain}
+@media(prefers-reduced-motion:no-preference){
+  #blur img{animation:clip-in .22s ease-out}
 }
