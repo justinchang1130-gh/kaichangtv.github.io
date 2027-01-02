@@ -184,23 +184,27 @@ html[lang=en] .register,html[lang=en] .back{font-style:italic}
 /* Google Forms-backed registration */
 .signup iframe[hidden],.registration [hidden]{display:none}
 .class-info .notice{grid-column:1/-1}
-.registration{padding:0 4% 12vh;color:#e9e6dc;overflow-wrap:anywhere}
+.registration{padding:0 4% 12vh;color:#e1e7ef;overflow-wrap:anywhere}
 .registration form{width:100%;font:16px/1.65 var(--type,Georgia),serif;margin:0}
-.registration h2{font-size:clamp(20px,4vw,28px);padding:0 0 16px;color:#fff5ce}
+.registration h2{font-size:clamp(20px,4vw,28px);padding:0 0 16px;color:#f3f6ff}
 .registration p,.registration label span{white-space:pre-line}
 .registration p{margin:0 0 16px}
-.registration form>p:first-of-type,.registration .payment{background:radial-gradient(ellipse at top right,#6a6344,transparent 65%),linear-gradient(145deg,#383838,#101010);border-radius:20px;padding:24px}
+.registration form>p:first-of-type,.registration .payment{background:radial-gradient(ellipse at 80% -35%,#647388,#242b35 50%,#111317);border:1px solid #b6c9e238;border-radius:20px;padding:24px}
 .registration fieldset{min-width:0;border:0;margin:26px 0;padding:0}
-.registration legend{font-size:19px;color:#ffe8ae;padding:0}
-.registration fieldset p{color:#ccc;font-size:14px;margin:4px 0}
-.registration :is(input,textarea,select){margin:8px 0;padding:10px 14px;width:100%;height:auto;background:#171719;color:#fff;font:inherit;border-radius:10px;border:1px solid #666}
+.registration legend{font-size:19px;color:#dce9ff;padding:0}
+.registration fieldset p{color:#b7c2d1;font-size:14px;margin:4px 0}
+.registration :is(input,textarea,select){margin:8px 0;padding:10px 14px;width:100%;height:auto;background:#141921e6;color:#fff;font:inherit;border-radius:10px;border:1px solid #464e5a}
 .registration textarea{min-height:110px}
-.registration label{display:flex;align-items:start;gap:12px;border:1px solid #595750;border-radius:14px;margin-top:10px;padding:14px;cursor:pointer}
-.registration label:has(:checked){background:#393527;border-color:#ffe8ae}
-.registration label input{flex:none;width:18px;height:18px;margin:4px 0;accent-color:#ffe8ae}
-.registration button{float:none;display:block;margin:28px auto;width:auto;padding:8px 44px;background:#fff1bf;font:inherit}
+.registration label{display:flex;align-items:start;gap:12px;border:1px solid #495666;border-radius:14px;margin-top:10px;padding:14px;cursor:pointer}
+.registration label:has(:checked){background:#243448;border-color:#dce9ff}
+.registration label input{flex:none;width:18px;height:18px;margin:4px 0;accent-color:#dce9ff}
+.registration button{float:none;display:block;margin:28px auto;width:auto;padding:8px 44px;background:#f5f7fc;font:inherit}
 .registration button:disabled{opacity:.5}
-.registration [role=status]{text-align:center;color:#ffdda9}
+.registration [role=status]{text-align:center;color:#c7dcfa}
+.registration :is(input,textarea,select):focus-visible{outline:2px solid #b7cce7;outline-offset:2px}
+.registration label:hover{border-color:#95accb}
+.registration .reminder{color:#c2cddd}
+.registration button{color:#10141c;font-weight:600;box-shadow:0 0 24px #adbded35}
 .class-info time:only-child{display:block}
 .registration label .course-name{font-size:clamp(20px,2.4vw,24px);line-height:1.35;font-weight:700;overflow-wrap:anywhere}
 html:not([lang=en]) .registration h2{font-family:Georgia,serif;font-style:italic;letter-spacing:normal}
