@@ -1,7 +1,7 @@
 // English is read from index.html. Each row adds Traditional Chinese and Korean.
 const translations = [
-  ['.tabs a:first-child','關於 Kai','포트폴리오'],
-  ['.tabs a[href="#classes"]','課程','클래스'],
+  ['.tabs > a:first-child','關於 Kai','포트폴리오'],
+  ['.tabs > a[href="#classes"]','課程','클래스'],
   ['.class-caption','近期課程','다음 수업'],
   ['.register','立即報名','수업 신청'],
   ['#line-title','Kai 的 LINE 社群','Kai의 LINE 커뮤니티'],
@@ -19,7 +19,7 @@ const translations = [
   ['.gallery span','演唱會、時裝秀、舞台演出與影像作品','콘서트, 패션쇼, 무대 공연 및 영상 작업'],
   ['.campaign h2','Levi’s 台灣形象廣告','리바이스 대만 캠페인'],
   ['.campaign span','動作設計','무브먼트 디렉팅'],
-  ['.tabs a[href="#contact"]','聯絡','문의'],
+  ['.tabs > a[href="#contact"]','聯絡','문의'],
   ['#contact-title','聯絡 Kai','섭외 및 문의'],
   ['label:first-child span','姓名 *','이름 *'],
   ['label:nth-child(2) span','電子信箱 *','이메일 주소 *'],

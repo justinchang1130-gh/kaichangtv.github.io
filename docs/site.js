@@ -60,7 +60,7 @@ function switchView() {
   portfolioView.hidden = signup || overview || contact
   classView.hidden = !overview
   signupView.hidden = !signup
-  document.querySelectorAll('.tabs a').forEach(link => {
+  document.querySelectorAll('.tabs > a').forEach(link => {
     if (link.hash === (contact ? '#contact' : portfolioView.hidden ? '#classes' : '#home')) link.setAttribute('aria-current','page')
     else link.removeAttribute('aria-current')
   })
